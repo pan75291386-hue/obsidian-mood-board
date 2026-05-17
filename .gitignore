@@ -1,0 +1,24 @@
+# Obsidian user data (contains personal data, should not be committed)
+data.json
+
+# Obsidian vault config (in case the plugin folder is inside a vault)
+.obsidian/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local

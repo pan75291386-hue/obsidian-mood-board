@@ -1,0 +1,3237 @@
+/* ========================================
+   Obsidian Mood Board - cozy personal workspace
+   Mobile-first responsive · 奶米白 + 抹茶绿 + 暖棕陶土
+   ======================================== */
+
+.obsidian-mood-board,
+.obsidian-mood-board * {
+    box-sizing: border-box;
+}
+
+/* 安全网：任何未显式约束的 SVG 不允许撑爆容器 */
+.obsidian-mood-board svg {
+    max-width: 100%;
+    max-height: 100%;
+    flex-shrink: 0;
+}
+
+/* 输入控件层级，避免被装饰元素挡住点击 */
+.obsidian-mood-board input,
+.obsidian-mood-board select,
+.obsidian-mood-board textarea,
+.obsidian-mood-board button {
+    position: relative;
+    z-index: 1;
+}
+
+.obsidian-mood-board {
+    /* 颜色变量 — 抹茶马卡龙（默认）：奶白 + 雾感森林绿 */
+    --fd-bg: #f7f3ea;
+    --fd-bg-alt: #f0eadb;
+    --fd-card: #fcf8ef;
+    --fd-card-soft: #f1ead9;
+    --fd-card-hover: #faf3e0;
+    --fd-border: #e0d6c0;
+    --fd-border-soft: #ebe2cc;
+    --fd-border-strong: #ccc0a4;
+    --fd-text: #4a4338;
+    --fd-text-soft: #8a8071;
+    --fd-text-muted: #b3a896;
+    --fd-accent: #9eb487;
+    --fd-accent-2: #7e9568;
+    --fd-accent-soft: #cdd9b9;
+    --fd-accent-bg: rgba(158, 180, 135, 0.14);
+    --fd-warm: #c9b291;
+    --fd-warm-2: #ad9576;
+    --fd-warm-soft: #e8dcc1;
+    --fd-rust: #c08770;
+    --fd-rust-soft: rgba(192, 135, 112, 0.12);
+    --fd-dusk: #b59aa6;
+    --fd-leaf: #7e9568;
+    --fd-overdue: #b07458;
+
+    /* 阴影 */
+    --fd-shadow-xs: 0 1px 2px rgba(120, 95, 60, 0.04);
+    --fd-shadow-sm: 0 2px 8px rgba(120, 95, 60, 0.06);
+    --fd-shadow: 0 4px 16px rgba(120, 95, 60, 0.07);
+    --fd-shadow-md: 0 6px 22px rgba(120, 95, 60, 0.09);
+    --fd-shadow-lg: 0 12px 36px rgba(120, 95, 60, 0.12);
+
+    /* 圆角 */
+    --fd-radius: 16px;
+    --fd-radius-lg: 20px;
+    --fd-radius-sm: 12px;
+    --fd-radius-xs: 8px;
+
+    /* 字体 */
+    --fd-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Source Han Serif", Georgia, serif;
+    --fd-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", -apple-system, "Segoe UI", var(--font-interface);
+
+    padding: 8px 10px;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: var(--fd-sans);
+    color: var(--fd-text);
+    background: var(--fd-bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 8% 5%, rgba(135, 169, 107, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 50% at 92% 95%, rgba(201, 168, 124, 0.07) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(184, 134, 154, 0.025) 0%, transparent 60%);
+    background-attachment: fixed;
+    min-height: 100%;
+    line-height: 1.5;
+    font-feature-settings: "palt" 1, "kern" 1;
+}
+
+@media (min-width: 768px) {
+    .obsidian-mood-board { padding: 10px 14px 18px; }
+}
+@media (min-width: 1024px) {
+    .obsidian-mood-board { padding: 12px 18px 20px; }
+}
+
+/* 暗色模式 */
+.theme-dark .obsidian-mood-board {
+    --fd-bg: #221d18;
+    --fd-bg-alt: #2a2520;
+    --fd-card: #2c2620;
+    --fd-card-soft: #332c25;
+    --fd-card-hover: #3a322a;
+    --fd-border: #4a4238;
+    --fd-border-soft: #3f3830;
+    --fd-border-strong: #5a4f42;
+    --fd-text: #ede4d0;
+    --fd-text-soft: #b8aa92;
+    --fd-text-muted: #8a7c69;
+    --fd-accent: #a5c587;
+    --fd-accent-2: #b9d29a;
+    --fd-accent-soft: #5a6f47;
+    --fd-accent-bg: rgba(165, 197, 135, 0.14);
+    --fd-warm: #d4b88a;
+    --fd-warm-soft: #5a4d38;
+    --fd-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.15);
+    --fd-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --fd-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    --fd-shadow-md: 0 6px 22px rgba(0, 0, 0, 0.3);
+    --fd-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== 顶部问候 ===== */
+.obsidian-mood-board .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding: 0 2px 4px;
+    border-bottom: 1px dashed var(--fd-border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .header-date {
+    font-size: 10.5px;
+    color: var(--fd-text-soft);
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.obsidian-mood-board .header-date::before {
+    content: "✿";
+    color: var(--fd-accent);
+    margin-right: 5px;
+    font-size: 11px;
+}
+
+.obsidian-mood-board .header-greeting {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+    .obsidian-mood-board .header-greeting { font-size: 17px; letter-spacing: 2.5px; }
+}
+
+.obsidian-mood-board .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.obsidian-mood-board .header-quote {
+    font-size: 11px;
+    color: var(--fd-text-soft);
+    font-style: italic;
+    max-width: 200px;
+    text-align: right;
+    font-family: var(--fd-serif);
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+    padding: 3px 10px;
+    border-right: 2px solid var(--fd-accent-soft);
+    background: linear-gradient(to right, transparent, var(--fd-accent-bg));
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .obsidian-mood-board .header-quote { display: none; }
+}
+
+.obsidian-mood-board .header-setting {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+/* ===== 概览条 ===== */
+.obsidian-mood-board .overview-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 600px) {
+    .obsidian-mood-board .overview-bar {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+    .obsidian-mood-board .overview-bar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.obsidian-mood-board .overview-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: var(--fd-card);
+    border-radius: 8px;
+    border: 1px solid var(--fd-border-soft);
+    box-shadow: var(--fd-shadow-xs);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.obsidian-mood-board .overview-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--fd-accent-bg) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .overview-item:hover {
+    border-color: var(--fd-accent-soft);
+    box-shadow: var(--fd-shadow);
+    transform: translateY(-2px);
+}
+
+.obsidian-mood-board .overview-item:hover::before { opacity: 1; }
+
+.obsidian-mood-board .overview-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .overview-icon svg {
+    width: 11px !important;
+    height: 11px !important;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .overview-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    position: relative;
+}
+
+.obsidian-mood-board .overview-top {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.obsidian-mood-board .overview-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    line-height: 1;
+}
+
+.obsidian-mood-board .overview-label {
+    font-size: 10px;
+    color: var(--fd-text-soft);
+    letter-spacing: 0.8px;
+}
+
+.obsidian-mood-board .overview-sub {
+    font-size: 9.5px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.3px;
+}
+
+/* ===== 主体布局 3:7 ===== */
+.obsidian-mood-board .dashboard-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+@media (min-width: 900px) {
+    .obsidian-mood-board .dashboard-main {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+        gap: 12px;
+    }
+}
+
+.obsidian-mood-board .dashboard-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+@media (min-width: 900px) {
+    .obsidian-mood-board .dashboard-col { gap: 10px; }
+}
+
+/* ===== 卡片 ===== */
+.obsidian-mood-board .dashboard-card {
+    background: var(--fd-card);
+    border-radius: 12px;
+    padding: 8px 12px 10px;
+    border: 1px solid var(--fd-border-soft);
+    box-shadow: var(--fd-shadow-sm);
+    transition: box-shadow 0.4s ease, padding 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .obsidian-mood-board .dashboard-card { padding: 10px 14px 12px; }
+}
+
+.obsidian-mood-board .dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--fd-accent) 0%, var(--fd-warm) 60%, transparent 100%);
+    opacity: 0.55;
+    border-radius: 12px 12px 0 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.obsidian-mood-board .dashboard-card:hover {
+    box-shadow: var(--fd-shadow-md);
+}
+
+/* 不同卡片不同顶条配色，提升视觉层次 */
+.obsidian-mood-board .todo-card::before { background: linear-gradient(90deg, #87a96b 0%, #c9a87c 60%, transparent 100%); }
+.obsidian-mood-board .habits-card::before { background: linear-gradient(90deg, #6b8e4e 0%, #87a96b 60%, transparent 100%); }
+.obsidian-mood-board .books-card::before { background: linear-gradient(90deg, #b08968 0%, #c9a87c 60%, transparent 100%); }
+.obsidian-mood-board .mood-card::before { background: linear-gradient(90deg, #b8869a 0%, #c4828a 60%, transparent 100%); }
+.obsidian-mood-board .diary-card::before { background: linear-gradient(90deg, #c9a87c 0%, #b08968 60%, transparent 100%); }
+
+.obsidian-mood-board .card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed var(--fd-border-soft);
+    gap: 5px;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+.obsidian-mood-board .card-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+    .obsidian-mood-board .card-title { font-size: 12.5px; letter-spacing: 1.2px; }
+}
+
+.obsidian-mood-board .card-icon {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fd-accent-bg);
+    border-radius: 4px;
+    color: var(--fd-accent);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .card-icon svg {
+    width: 9px !important;
+    height: 9px !important;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .card-subtitle {
+    font-size: 9.5px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.3px;
+    font-style: italic;
+    font-family: var(--fd-serif);
+    padding: 1px 7px;
+    background: var(--fd-card-soft);
+    border-radius: 999px;
+    border: 1px solid var(--fd-border-soft);
+    white-space: nowrap;
+    margin-left: auto;
+    line-height: 1.5;
+}
+
+/* ===== 图标按钮（触屏友好）===== */
+.obsidian-mood-board .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: var(--fd-radius-xs);
+    cursor: pointer;
+    color: var(--fd-text-muted);
+    transition: all 0.2s ease;
+    box-shadow: none;
+    padding: 0;
+}
+
+.obsidian-mood-board .icon-btn:hover {
+    background: var(--fd-card-soft);
+    color: var(--fd-accent);
+    transform: scale(1.05);
+}
+
+.obsidian-mood-board .icon-btn:active { transform: scale(0.95); }
+
+.obsidian-mood-board .icon-btn.small { min-width: 28px; min-height: 28px; }
+.obsidian-mood-board .icon-btn.tiny { min-width: 24px; min-height: 24px; }
+
+.obsidian-mood-board .icon-btn svg { width: 15px; height: 15px; }
+.obsidian-mood-board .icon-btn.small svg { width: 13px; height: 13px; }
+.obsidian-mood-board .icon-btn.tiny svg { width: 11px; height: 11px; }
+
+/* ===== 主要按钮 ===== */
+.obsidian-mood-board .add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    min-height: 32px;
+    background: linear-gradient(135deg, var(--fd-accent) 0%, var(--fd-accent-2) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(135, 169, 107, 0.3);
+    white-space: nowrap;
+}
+
+.obsidian-mood-board .add-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(135, 169, 107, 0.42);
+    filter: brightness(1.05);
+}
+
+.obsidian-mood-board .add-btn:active { transform: translateY(0); }
+.obsidian-mood-board .add-btn svg { width: 14px; height: 14px; }
+
+.obsidian-mood-board .save-btn {
+    padding: 6px 18px;
+    min-height: 30px;
+    background: linear-gradient(135deg, var(--fd-accent) 0%, var(--fd-accent-2) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 1.5px;
+    box-shadow: 0 2px 8px rgba(135, 169, 107, 0.3);
+}
+
+.obsidian-mood-board .save-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(135, 169, 107, 0.45);
+    filter: brightness(1.05);
+}
+
+.obsidian-mood-board .today-btn {
+    padding: 6px 14px;
+    min-height: 30px;
+    background: var(--fd-card-soft);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--fd-text-soft);
+    transition: all 0.2s ease;
+    letter-spacing: 1.5px;
+}
+
+.obsidian-mood-board .today-btn:hover {
+    border-color: var(--fd-accent);
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .mini-btn {
+    padding: 4px 10px;
+    background: var(--fd-card-soft);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 999px;
+    font-size: 11.5px;
+    cursor: pointer;
+    color: var(--fd-text-soft);
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .mini-btn:hover {
+    border-color: var(--fd-accent);
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+/* ===== 输入框 ===== */
+.obsidian-mood-board input[type="text"],
+.obsidian-mood-board input[type="date"],
+.obsidian-mood-board textarea,
+.obsidian-mood-board select {
+    background: var(--fd-card-soft);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: var(--fd-text);
+    font-family: var(--fd-sans);
+    transition: all 0.2s ease;
+    box-shadow: none;
+    min-height: 32px;
+}
+
+.obsidian-mood-board input[type="text"]:focus,
+.obsidian-mood-board input[type="date"]:focus,
+.obsidian-mood-board textarea:focus,
+.obsidian-mood-board select:focus {
+    outline: none;
+    border-color: var(--fd-accent);
+    background: var(--fd-card);
+    box-shadow: 0 0 0 3px var(--fd-accent-bg);
+}
+
+.obsidian-mood-board input::placeholder,
+.obsidian-mood-board textarea::placeholder {
+    color: var(--fd-text-muted);
+    font-style: italic;
+}
+
+.obsidian-mood-board select {
+    padding: 6px 24px 6px 10px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7c69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px;
+}
+
+/* 抖动反馈 */
+@keyframes fd-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+.obsidian-mood-board .shake {
+    animation: fd-shake 0.4s ease;
+    border-color: var(--fd-rust) !important;
+}
+
+/* ===== 待办事项 ===== */
+.obsidian-mood-board .todo-input-area {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+@media (min-width: 600px) {
+    .obsidian-mood-board .todo-input-area {
+        grid-template-columns: 1fr auto auto auto;
+        align-items: stretch;
+    }
+}
+
+.obsidian-mood-board .input-wrap {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 599px) {
+    .obsidian-mood-board .input-wrap { flex: 1; }
+}
+
+.obsidian-mood-board .todo-input { flex: 1; min-width: 0; }
+.obsidian-mood-board .priority-select { width: 80px; min-width: 80px; }
+.obsidian-mood-board .todo-due-input { width: 140px; min-width: 140px; }
+
+@media (max-width: 599px) {
+    .obsidian-mood-board .priority-select,
+    .obsidian-mood-board .todo-due-input { width: 100%; }
+    .obsidian-mood-board .todo-add-btn { width: 100%; justify-content: center; }
+}
+
+.obsidian-mood-board .filter-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .filter-row.small .filter-btn {
+    padding: 3px 10px;
+    font-size: 11.5px;
+    min-height: 24px;
+}
+
+.obsidian-mood-board .filter-btn {
+    padding: 4px 12px;
+    min-height: 26px;
+    background: transparent;
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--fd-text-soft);
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .filter-btn:hover {
+    border-color: var(--fd-accent);
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .filter-btn.active {
+    background: var(--fd-accent);
+    border-color: var(--fd-accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(135, 169, 107, 0.35);
+}
+
+.obsidian-mood-board .todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.obsidian-mood-board .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--fd-card-soft);
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+.obsidian-mood-board .todo-item:hover {
+    background: var(--fd-card);
+    border-color: var(--fd-border-soft);
+    box-shadow: var(--fd-shadow-xs);
+}
+
+.obsidian-mood-board .todo-item.completed {
+    opacity: 0.5;
+    background: transparent;
+}
+
+.obsidian-mood-board .todo-item.completed .todo-text {
+    text-decoration: line-through;
+    text-decoration-color: var(--fd-text-muted);
+    text-decoration-thickness: 1.5px;
+    color: var(--fd-text-muted);
+}
+
+.obsidian-mood-board .todo-item.overdue {
+    border-left: 3px solid var(--fd-overdue);
+    background: linear-gradient(90deg, rgba(185, 90, 63, 0.08) 0%, var(--fd-card-soft) 30%);
+}
+
+.obsidian-mood-board .priority-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px var(--fd-card);
+}
+
+.obsidian-mood-board .todo-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--fd-accent);
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .todo-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.obsidian-mood-board .todo-text {
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--fd-text);
+    cursor: pointer;
+    word-break: break-word;
+    padding: 1px 0;
+    border-radius: 4px;
+    transition: color 0.2s;
+}
+
+.obsidian-mood-board .todo-text:hover {
+    color: var(--fd-accent-2);
+}
+
+.obsidian-mood-board .todo-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .todo-due-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    font-size: 11px;
+    color: var(--fd-text-soft);
+    background: var(--fd-card);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .todo-due-chip .chip-icon {
+    display: flex;
+    align-items: center;
+}
+
+.obsidian-mood-board .todo-due-chip .chip-icon svg { width: 10px; height: 10px; }
+
+.obsidian-mood-board .todo-due-chip.today {
+    background: var(--fd-accent-bg);
+    color: var(--fd-accent-2);
+    border-color: var(--fd-accent-soft);
+}
+
+.obsidian-mood-board .todo-due-chip.overdue {
+    background: var(--fd-rust-soft);
+    color: var(--fd-overdue);
+    border-color: rgba(185, 90, 63, 0.3);
+}
+
+.obsidian-mood-board .todo-tag {
+    padding: 2px 9px;
+    background: var(--fd-warm-soft);
+    color: var(--fd-warm-2);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .todo-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.obsidian-mood-board .todo-item:hover .todo-actions {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .obsidian-mood-board .todo-actions { opacity: 1; }
+}
+
+/* ===== 习惯追踪 ===== */
+.obsidian-mood-board .habit-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 4px;
+    border-bottom: 1px dashed var(--fd-border-soft);
+    transition: all 0.2s ease;
+    border-radius: 5px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .habit-row:hover {
+    background: var(--fd-card-soft);
+    padding-left: 7px;
+    padding-right: 7px;
+}
+
+.obsidian-mood-board .habit-row:last-child {
+    border-bottom: none;
+}
+
+.obsidian-mood-board .habit-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .habit-icon svg {
+    width: 11px !important;
+    height: 11px !important;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .habit-name {
+    font-size: 12.5px !important;
+}
+
+.obsidian-mood-board .habit-check {
+    width: 22px;
+    height: 22px;
+}
+
+.obsidian-mood-board .habit-check svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+.obsidian-mood-board .heatmap-dot {
+    width: 7px;
+    height: 7px;
+}
+
+.obsidian-mood-board .habit-name-wrap {
+    flex: 1;
+    min-width: 80px;
+}
+
+.obsidian-mood-board .habit-name {
+    font-size: 13.5px;
+    color: var(--fd-text);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .habit-heatmap {
+    display: flex;
+    gap: 3px;
+}
+
+@media (max-width: 500px) {
+    .obsidian-mood-board .habit-heatmap {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: 4px;
+    }
+}
+
+.obsidian-mood-board .heatmap-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--fd-border);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+}
+
+.obsidian-mood-board .heatmap-dot:hover {
+    transform: scale(1.4);
+}
+
+.obsidian-mood-board .heatmap-dot.done {
+    background: var(--fd-accent);
+    box-shadow: 0 1px 3px rgba(135, 169, 107, 0.3);
+}
+
+.obsidian-mood-board .habit-check {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--fd-text-muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .habit-check:hover {
+    background: var(--fd-accent-bg);
+    transform: scale(1.1);
+}
+
+.obsidian-mood-board .habit-check.checked {
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .habit-check svg { width: 18px !important; height: 18px !important; }
+
+.obsidian-mood-board .habit-streak {
+    font-size: 12px;
+    color: var(--fd-text-soft);
+    font-weight: 500;
+    min-width: 42px;
+    text-align: right;
+    font-family: var(--fd-serif);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .habit-streak.fire { color: var(--fd-rust); }
+
+/* ===== 心情记录 ===== */
+.obsidian-mood-board .mood-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+@media (min-width: 480px) {
+    .obsidian-mood-board .mood-row {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.obsidian-mood-board .mood-btn {
+    aspect-ratio: 1 / 0.85;
+    min-height: 44px;
+    border: 1px solid var(--fd-border-soft);
+    background: var(--fd-card-soft);
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 3px 3px 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.obsidian-mood-board .mood-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, var(--fd-accent-bg) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .mood-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: var(--fd-accent-soft);
+    box-shadow: var(--fd-shadow-sm);
+}
+
+.obsidian-mood-board .mood-btn:hover::before { opacity: 1; }
+.obsidian-mood-board .mood-btn:active { transform: scale(0.95); }
+
+.obsidian-mood-board .mood-btn .mood-emoji-icon {
+    font-size: 17px;
+    line-height: 1;
+    position: relative;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .mood-btn .mood-label {
+    font-size: 10px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.3px;
+    position: relative;
+    pointer-events: none;
+    line-height: 1.2;
+}
+
+/* 心情趋势 */
+.obsidian-mood-board .mood-trend {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    background: var(--fd-card-soft);
+    border-radius: 10px;
+    border: 1px solid var(--fd-border-soft);
+}
+
+.obsidian-mood-board .trend-label {
+    font-size: 11px;
+    color: var(--fd-text-soft);
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.obsidian-mood-board .trend-label::before { content: "—— "; color: var(--fd-accent-soft); }
+.obsidian-mood-board .trend-label::after { content: " ——"; color: var(--fd-accent-soft); }
+
+.obsidian-mood-board .trend-grid {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.obsidian-mood-board .trend-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 5px;
+    background: var(--fd-card);
+    transition: all 0.2s ease;
+    border: 1px solid var(--fd-border-soft);
+    cursor: pointer;
+}
+
+.obsidian-mood-board .trend-cell:hover {
+    transform: scale(1.25);
+    z-index: 2;
+    box-shadow: var(--fd-shadow-sm);
+}
+
+/* 心情历史 */
+.obsidian-mood-board .mood-history {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 160px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.obsidian-mood-board .mood-history::-webkit-scrollbar { width: 4px; }
+.obsidian-mood-board .mood-history::-webkit-scrollbar-thumb {
+    background: var(--fd-border);
+    border-radius: 4px;
+}
+
+.obsidian-mood-board .mood-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--fd-card-soft);
+    border-radius: 8px;
+    border-left: 3px solid var(--fd-accent-soft);
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .mood-group-date {
+    font-size: 10.5px;
+    color: var(--fd-text-soft);
+    font-weight: 500;
+    min-width: 38px;
+    letter-spacing: 1px;
+    font-family: var(--fd-serif);
+}
+
+.obsidian-mood-board .mood-items {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.obsidian-mood-board .mood-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    background: var(--fd-card);
+    border-radius: 999px;
+    border: 1px solid var(--fd-border-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.obsidian-mood-board .mood-item:hover {
+    border-color: var(--fd-accent);
+    box-shadow: var(--fd-shadow-xs);
+}
+
+.obsidian-mood-board .mood-emoji {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.obsidian-mood-board .mood-note {
+    font-size: 12px;
+    color: var(--fd-text-soft);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--fd-serif);
+    font-style: italic;
+}
+
+.obsidian-mood-board .mood-note.placeholder {
+    color: var(--fd-text-muted);
+    opacity: 0.7;
+}
+
+/* ===== 日记 ===== */
+.obsidian-mood-board .diary-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    background: var(--fd-card-soft);
+    border-radius: 8px;
+    border: 1px solid var(--fd-border-soft);
+}
+
+.obsidian-mood-board .diary-date-display {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 2px;
+}
+
+@media (min-width: 600px) {
+    .obsidian-mood-board .diary-date-display { font-size: 13.5px; }
+}
+
+.obsidian-mood-board .diary-date-display::before {
+    content: "❀";
+    color: var(--fd-accent);
+    font-size: 11px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.obsidian-mood-board .diary-date-display::after {
+    content: "❀";
+    color: var(--fd-accent);
+    font-size: 11px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.obsidian-mood-board .diary-textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    margin-bottom: 8px;
+    line-height: 1.85;
+    background: #fefcf5;
+    background-image:
+        linear-gradient(to bottom, transparent 1.8em, var(--fd-border-soft) 1.8em, var(--fd-border-soft) 1.85em, transparent 1.85em);
+    background-size: 100% 1.85em;
+    background-attachment: local;
+    padding: 10px 14px;
+    font-family: var(--fd-serif);
+    font-size: 13.5px;
+    color: var(--fd-text);
+    letter-spacing: 1px;
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 8px;
+    box-shadow: inset 0 1px 4px rgba(120, 95, 60, 0.05);
+}
+
+.theme-dark .obsidian-mood-board .diary-textarea {
+    background: var(--fd-card-soft);
+    background-image: linear-gradient(to bottom, transparent 1.8em, var(--fd-border) 1.8em, var(--fd-border) 1.85em, transparent 1.85em);
+    background-size: 100% 1.85em;
+}
+
+.obsidian-mood-board .diary-textarea:focus {
+    border-color: var(--fd-accent-soft);
+    box-shadow: inset 0 1px 4px rgba(120, 95, 60, 0.05), 0 0 0 3px var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .diary-stats {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .stat {
+    font-size: 11px;
+    color: var(--fd-text-soft);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.obsidian-mood-board .stat::before {
+    content: "·";
+    color: var(--fd-accent);
+    font-weight: 700;
+}
+
+.obsidian-mood-board .save-status {
+    font-size: 11.5px;
+    color: var(--fd-text-muted);
+    margin-left: auto;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+.obsidian-mood-board .save-status.saved { color: var(--fd-accent); }
+
+/* ===== 书籍 ===== */
+.obsidian-mood-board .book-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    background: var(--fd-card-soft);
+    border-radius: 8px;
+    border: 1px solid var(--fd-border-soft);
+}
+
+.obsidian-mood-board .book-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 2px 0;
+    position: relative;
+}
+
+.obsidian-mood-board .book-stat:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: var(--fd-border-soft);
+}
+
+.obsidian-mood-board .book-stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fd-warm-2);
+    font-family: var(--fd-serif);
+    line-height: 1.1;
+}
+
+.obsidian-mood-board .book-stat-label {
+    font-size: 10.5px;
+    color: var(--fd-text-soft);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .book-add-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+@media (min-width: 500px) {
+    .obsidian-mood-board .book-add-row {
+        grid-template-columns: 1fr 1fr auto;
+    }
+}
+
+.obsidian-mood-board .book-input { min-width: 0; }
+
+.obsidian-mood-board .book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.obsidian-mood-board .book-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 10px;
+    background: var(--fd-card-soft);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    border: 1px solid var(--fd-border-soft);
+    border-left: 3px solid var(--fd-warm-soft);
+}
+
+.obsidian-mood-board .book-item:hover {
+    border-color: var(--fd-border);
+    border-left-color: var(--fd-warm);
+    background: var(--fd-card);
+    box-shadow: var(--fd-shadow-xs);
+}
+
+.obsidian-mood-board .book-item.book-status-finished {
+    border-left-color: var(--fd-accent);
+}
+
+.obsidian-mood-board .book-item.book-status-plan {
+    border-left-color: var(--fd-dusk);
+    opacity: 0.85;
+}
+
+.obsidian-mood-board .book-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .book-info {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .book-title {
+    font-size: 14.5px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.obsidian-mood-board .book-title:hover { color: var(--fd-warm-2); }
+
+.obsidian-mood-board .book-title::before {
+    content: "《";
+    color: var(--fd-text-muted);
+    margin-right: 1px;
+}
+
+.obsidian-mood-board .book-title::after {
+    content: "》";
+    color: var(--fd-text-muted);
+    margin-left: 1px;
+}
+
+.obsidian-mood-board .book-author {
+    font-size: 12px;
+    color: var(--fd-text-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-style: italic;
+}
+
+.obsidian-mood-board .book-author::before { content: "— "; }
+
+.obsidian-mood-board .book-status select {
+    padding: 4px 24px 4px 12px;
+    font-size: 11.5px;
+    background-color: var(--fd-card);
+    border-radius: 999px;
+    min-height: 26px;
+}
+
+.obsidian-mood-board .book-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.obsidian-mood-board .book-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.obsidian-mood-board .book-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--fd-border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.obsidian-mood-board .book-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--fd-accent) 0%, var(--fd-warm) 100%);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.obsidian-mood-board .book-progress-text {
+    font-size: 11.5px;
+    color: var(--fd-text-soft);
+    font-family: var(--fd-serif);
+    min-width: 36px;
+    text-align: right;
+}
+
+.obsidian-mood-board .book-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.obsidian-mood-board .book-star {
+    width: 18px;
+    height: 18px;
+    border: none;
+    background: transparent;
+    color: var(--fd-border);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: all 0.15s ease;
+}
+
+.obsidian-mood-board .book-star:hover { transform: scale(1.2); }
+
+.obsidian-mood-board .book-star.filled {
+    color: var(--fd-warm);
+}
+
+.obsidian-mood-board .book-has-note {
+    margin-left: 8px;
+    color: var(--fd-text-muted);
+    display: inline-flex;
+    align-items: center;
+    cursor: help;
+}
+
+.obsidian-mood-board .book-has-note svg { width: 13px; height: 13px; }
+
+/* ===== 空状态 ===== */
+.obsidian-mood-board .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .empty-state.small { padding: 24px 16px; }
+
+.obsidian-mood-board .empty-icon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+    max-width: 52px;
+    color: var(--fd-accent-soft);
+    opacity: 0.75;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fd-card-soft);
+    border-radius: 50%;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.obsidian-mood-board .empty-state.small .empty-icon {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    max-width: 40px;
+}
+
+.obsidian-mood-board .empty-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .empty-state.small .empty-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.obsidian-mood-board .empty-text {
+    font-size: 13px;
+    color: var(--fd-text-soft);
+    font-family: var(--fd-serif);
+    font-style: italic;
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+
+/* ===== 弹窗 ===== */
+.modal-container .modal {
+    border-radius: var(--fd-radius, 16px);
+}
+
+.fd-modal .modal-title,
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    letter-spacing: 2.5px;
+    color: var(--text-normal);
+    text-align: center;
+}
+
+.fd-modal .modal-desc,
+.modal-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.fd-modal .field-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 14px 0 6px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.fd-modal .priority-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.fd-modal .priority-chip {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.fd-modal .priority-chip .priority-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fd-modal .priority-chip.active {
+    background: rgba(135, 169, 107, 0.15);
+    border-color: #87a96b;
+    color: #87a96b;
+}
+
+.fd-modal .due-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.fd-modal .due-input,
+.fd-modal .tag-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--text-normal);
+    font-family: inherit;
+}
+
+.fd-modal .due-input {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+
+.fd-modal .due-input:focus,
+.fd-modal .tag-input:focus {
+    outline: none;
+    border-color: #87a96b;
+    box-shadow: 0 0 0 3px rgba(135, 169, 107, 0.12);
+}
+
+.fd-modal .quick-due {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.fd-modal .mini-btn {
+    padding: 5px 12px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 999px;
+    font-size: 11.5px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.fd-modal .mini-btn:hover {
+    border-color: #87a96b;
+    color: #87a96b;
+    background: rgba(135, 169, 107, 0.08);
+}
+
+.fd-modal .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.fd-modal .rating-star {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    color: var(--background-modifier-border);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: all 0.15s ease;
+}
+
+.fd-modal .rating-star:hover { transform: scale(1.2); }
+.fd-modal .rating-star.filled { color: #c9a87c; }
+
+.fd-modal .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fd-modal .progress-slider {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--background-modifier-border);
+    border-radius: 999px;
+    outline: none;
+}
+
+.fd-modal .progress-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #87a96b;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(135, 169, 107, 0.4);
+}
+
+.fd-modal .progress-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #87a96b;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(135, 169, 107, 0.4);
+}
+
+.fd-modal .progress-value {
+    font-size: 13px;
+    color: var(--text-normal);
+    font-weight: 500;
+    min-width: 42px;
+    text-align: right;
+    font-family: "Noto Serif SC", serif;
+}
+
+.modal-btns,
+.fd-modal .modal-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.modal-btn {
+    padding: 9px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 1.5px;
+    font-family: inherit;
+    min-height: 38px;
+}
+
+.modal-btn.cancel {
+    background: var(--background-secondary);
+    color: var(--text-normal);
+}
+
+.modal-btn.cancel:hover { background: var(--background-modifier-hover); }
+
+.modal-btn.danger {
+    background: #b95a3f;
+    color: white;
+    box-shadow: 0 2px 8px rgba(185, 90, 63, 0.3);
+}
+
+.modal-btn.danger:hover {
+    background: #a04e36;
+    box-shadow: 0 4px 14px rgba(185, 90, 63, 0.45);
+    transform: translateY(-1px);
+}
+
+.modal-btn.primary {
+    background: linear-gradient(135deg, #87a96b 0%, #6b8e4e 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(135, 169, 107, 0.3);
+}
+
+.modal-btn.primary:hover {
+    box-shadow: 0 4px 14px rgba(135, 169, 107, 0.45);
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* 心情弹窗 */
+.modal .mood-note-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-normal);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.modal .mood-note-input:focus {
+    outline: none;
+    border-color: #87a96b;
+    box-shadow: 0 0 0 3px rgba(135, 169, 107, 0.12);
+}
+
+.modal .mood-preview {
+    text-align: center;
+    font-size: 44px;
+    margin: 8px 0 18px;
+    line-height: 1;
+}
+
+.modal .mood-suggestion-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.modal .mood-suggestion {
+    padding: 5px 13px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.modal .mood-suggestion:hover {
+    border-color: #87a96b;
+    color: #87a96b;
+    background: rgba(135, 169, 107, 0.08);
+}
+
+/* ===== 设置页 ===== */
+.color-picker-row {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 36px;
+    height: 36px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.color-btn:hover { transform: scale(1.15); }
+
+.color-btn.active {
+    border-color: var(--text-normal);
+    box-shadow: 0 0 0 3px var(--background-primary), 0 2px 10px rgba(0, 0, 0, 0.18);
+    transform: scale(1.1);
+}
+
+/* ===== 动画 ===== */
+@keyframes fd-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.obsidian-mood-board .dashboard-card {
+    animation: fd-fade-in 0.4s ease backwards;
+}
+
+.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(1) { animation-delay: 0.05s; }
+.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(2) { animation-delay: 0.12s; }
+.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(3) { animation-delay: 0.18s; }
+
+.obsidian-mood-board .overview-item { animation: fd-fade-in 0.4s ease backwards; }
+.obsidian-mood-board .overview-bar > .overview-item:nth-child(1) { animation-delay: 0.03s; }
+.obsidian-mood-board .overview-bar > .overview-item:nth-child(2) { animation-delay: 0.06s; }
+.obsidian-mood-board .overview-bar > .overview-item:nth-child(3) { animation-delay: 0.09s; }
+.obsidian-mood-board .overview-bar > .overview-item:nth-child(4) { animation-delay: 0.12s; }
+
+/* 隐藏数字箭头 */
+.obsidian-mood-board input[type="number"]::-webkit-inner-spin-button,
+.obsidian-mood-board input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ====================================================
+   一页式布局：桌面端固定栏目高度，体内独立滚动
+   ==================================================== */
+
+.obsidian-mood-board .dashboard-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.obsidian-mood-board .dashboard-card > .card-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+@media (min-width: 900px) {
+    /* 让 view-content（即 .obsidian-mood-board 本身）填满 leaf */
+    .workspace-leaf-content[data-type="obsidian-mood-board"] > .view-content {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .obsidian-mood-board {
+        height: 100%;
+        max-height: 100%;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 主体网格占满剩余空间 */
+    .obsidian-mood-board .dashboard-main {
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    /* 列自身可垂直滚动；卡片保持自然高度；底部留出空白避免被遮挡 */
+    .obsidian-mood-board .dashboard-col {
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: 100%;
+        padding-right: 4px;
+        padding-bottom: 24px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--fd-border) transparent;
+    }
+
+    .obsidian-mood-board .dashboard-col::-webkit-scrollbar { width: 6px; }
+    .obsidian-mood-board .dashboard-col::-webkit-scrollbar-track { background: transparent; }
+    .obsidian-mood-board .dashboard-col::-webkit-scrollbar-thumb {
+        background: var(--fd-border);
+        border-radius: 999px;
+    }
+    .obsidian-mood-board .dashboard-col::-webkit-scrollbar-thumb:hover {
+        background: var(--fd-accent-soft);
+    }
+
+    /* 卡片自然高度，不再拉伸均分 */
+    .obsidian-mood-board .dashboard-card {
+        flex: 0 0 auto;
+        max-height: none;
+    }
+
+    /* 卡片体内不再单独滚动，跟随列滚动即可（保留对长内容子区域的滚动） */
+    .obsidian-mood-board .dashboard-card > .card-body {
+        display: block;
+    }
+}
+
+/* 折叠状态：card-body 隐藏 */
+.obsidian-mood-board .dashboard-card.is-collapsed > .card-body {
+    display: none;
+}
+
+/* ===== 心情多选弹窗 ===== */
+.fd-modal .mood-preview-multi {
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.1;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px 0 12px;
+    flex-wrap: wrap;
+    padding: 4px;
+    background: var(--background-secondary);
+    border-radius: 10px;
+}
+
+.fd-modal .mood-preview-emoji {
+    display: inline-block;
+    animation: fd-pop-in 0.2s ease-out;
+}
+
+@keyframes fd-pop-in {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.fd-modal .mood-preview-empty {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.fd-modal .mood-select-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 520px) {
+    .fd-modal .mood-select-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.fd-modal .mood-select-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 3px 6px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 44px;
+}
+
+.fd-modal .mood-select-chip:hover {
+    border-color: #9eb487;
+    transform: translateY(-1px);
+}
+
+.fd-modal .mood-select-chip.selected {
+    background: rgba(158, 180, 135, 0.18);
+    border-color: #9eb487;
+    box-shadow: 0 2px 8px rgba(158, 180, 135, 0.25);
+    transform: scale(1.04);
+}
+
+.fd-modal .mood-select-emoji {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.fd-modal .mood-select-label {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+}
+
+.fd-modal .mood-modal-sketch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+}
+
+.fd-modal .mood-modal-sketch-img {
+    width: 90px;
+    height: 60px;
+    object-fit: contain;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.fd-modal .mood-modal-sketch-ctrl {
+    flex: 1;
+}
+
+.fd-modal .mood-sketch-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-normal);
+    user-select: none;
+}
+
+.fd-modal .mood-sketch-toggle input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: #9eb487;
+}
+
+/* ===== 心情 + 涂鸦绑定卡片 ===== */
+.obsidian-mood-board .mood-item.has-sketch {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    gap: 6px;
+    background: var(--fd-card);
+    border: 1px solid var(--fd-border-soft);
+    border-left: 3px solid var(--fd-accent);
+    box-shadow: var(--fd-shadow-xs);
+}
+
+.obsidian-mood-board .mood-item.has-sketch:hover {
+    border-color: var(--fd-accent-soft);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.obsidian-mood-board .mood-item-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .mood-item.has-sketch .mood-emoji {
+    font-size: 18px;
+}
+
+.obsidian-mood-board .mood-item.has-sketch .mood-note {
+    max-width: none;
+    white-space: normal;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.obsidian-mood-board .mood-sketch-thumb {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    background: linear-gradient(135deg, var(--fd-card-soft) 0%, var(--fd-bg) 100%);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 7px;
+    cursor: zoom-in;
+    transition: all 0.25s;
+    display: block;
+}
+
+.obsidian-mood-board .mood-sketch-thumb:hover {
+    border-color: var(--fd-accent);
+    transform: scale(1.01);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.obsidian-mood-board .mood-item .mood-del {
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+/* 当有涂鸦时，让 mood-group 把这条 item 单独成行 */
+.obsidian-mood-board .mood-group:has(.mood-item.has-sketch) .mood-items {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* ===== 弹窗内的涂鸦画板 ===== */
+.fd-modal .modal-sketch-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
+}
+
+.fd-modal .modal-sketch-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.fd-modal .modal-sketch-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.fd-modal .sketch-colors {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.fd-modal .sketch-color {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.fd-modal .sketch-color:hover { transform: scale(1.18); }
+
+.fd-modal .sketch-color.active {
+    border-color: var(--text-normal);
+    box-shadow: 0 0 0 2px var(--background-primary), 0 2px 6px rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.fd-modal .sketch-sizes {
+    display: flex;
+    gap: 4px;
+}
+
+.fd-modal .sketch-size {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 0;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fd-modal .sketch-size.active {
+    border-color: #87a96b;
+    background: rgba(135, 169, 107, 0.12);
+}
+
+.fd-modal .sketch-size-dot {
+    display: inline-block;
+    background: var(--text-normal);
+    border-radius: 50%;
+}
+
+/* ===== 日记回看弹窗 ===== */
+.fd-modal.diary-view .diary-view-content {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 14px 18px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    margin: 8px 0 10px;
+}
+
+.fd-modal.diary-view .diary-view-chunk {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--background-modifier-border);
+}
+
+.fd-modal.diary-view .diary-view-chunk:first-child { padding-top: 0; }
+.fd-modal.diary-view .diary-view-chunk:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.fd-modal.diary-view .diary-view-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    font-family: "Noto Serif SC", serif;
+}
+
+.fd-modal.diary-view .diary-view-text {
+    font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    color: var(--text-normal);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.fd-modal.diary-view .diary-view-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 24px;
+    font-size: 13px;
+}
+
+.fd-modal.diary-view .diary-view-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    padding: 0 4px;
+}
+
+.fd-modal.diary-view .stat::before {
+    content: "·";
+    color: #87a96b;
+    margin-right: 2px;
+}
+
+/* 心情画廊弹窗（点击缩略图放大）*/
+.fd-modal.sketch-lightbox .modal-title {
+    margin-bottom: 12px;
+}
+
+.fd-modal.sketch-lightbox .lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.fd-modal.sketch-lightbox .lightbox-meta {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.fd-modal.sketch-lightbox .lightbox-emojis {
+    font-size: 28px;
+    margin-right: 8px;
+}
+
+/* ===== 心情涂鸦画板 ===== */
+.obsidian-mood-board .mood-sketch {
+    margin-bottom: 10px;
+    padding: 8px 10px 10px;
+    background: var(--fd-card-soft);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 10px;
+}
+
+.obsidian-mood-board .sketch-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.obsidian-mood-board .sketch-label {
+    font-size: 11px;
+    color: var(--fd-text-soft);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: var(--fd-serif);
+}
+
+.obsidian-mood-board .sketch-label::before {
+    content: "✎ ";
+    color: var(--fd-accent);
+}
+
+.obsidian-mood-board .sketch-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.obsidian-mood-board .sketch-colors {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .sketch-color {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.obsidian-mood-board .sketch-color:hover {
+    transform: scale(1.18);
+}
+
+.obsidian-mood-board .sketch-color.active {
+    border-color: var(--fd-text);
+    box-shadow: 0 0 0 2px var(--fd-card), 0 2px 6px rgba(0, 0, 0, 0.2);
+    transform: scale(1.12);
+}
+
+.obsidian-mood-board .sketch-sizes {
+    display: flex;
+    gap: 3px;
+    margin-left: 2px;
+}
+
+.obsidian-mood-board .sketch-size {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+    background: var(--fd-card);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.obsidian-mood-board .sketch-size:hover {
+    border-color: var(--fd-accent);
+}
+
+.obsidian-mood-board .sketch-size.active {
+    border-color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .sketch-size-dot {
+    display: inline-block;
+    background: var(--fd-text);
+    border-radius: 50%;
+}
+
+.obsidian-mood-board .sketch-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+}
+
+.obsidian-mood-board .mini-btn.primary {
+    background: var(--fd-accent-bg);
+    border-color: var(--fd-accent-soft);
+    color: var(--fd-accent-2);
+}
+
+.obsidian-mood-board .mini-btn.primary:hover {
+    background: var(--fd-accent);
+    color: #fff;
+    border-color: var(--fd-accent);
+}
+
+.obsidian-mood-board .sketch-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    background: var(--fd-card);
+    border: 1px dashed var(--fd-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.obsidian-mood-board .sketch-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* ===== 心情历史 header + 月份分隔 ===== */
+.obsidian-mood-board .mood-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--fd-border-soft);
+}
+
+.obsidian-mood-board .mood-history-title {
+    font-size: 11.5px;
+    color: var(--fd-text-soft);
+    letter-spacing: 1px;
+    font-family: var(--fd-serif);
+}
+
+.obsidian-mood-board .mood-history-title::before {
+    content: "❀ ";
+    color: var(--fd-accent);
+}
+
+.obsidian-mood-board .mood-browse-btn {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    min-height: 22px;
+}
+
+.obsidian-mood-board .mood-month-sep {
+    text-align: center;
+    font-size: 11px;
+    color: var(--fd-text-muted);
+    letter-spacing: 2px;
+    margin: 8px 0 6px;
+    font-family: var(--fd-serif);
+    font-style: italic;
+}
+
+/* ===== 最近编辑 ===== */
+.obsidian-mood-board .recent-card::before {
+    background: linear-gradient(90deg, #87a96b 0%, #b8869a 60%, transparent 100%);
+}
+
+.obsidian-mood-board .recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.obsidian-mood-board .recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    min-height: 28px;
+}
+
+.obsidian-mood-board .recent-item:hover {
+    background: var(--fd-card-soft);
+    border-color: var(--fd-border-soft);
+    transform: translateX(2px);
+}
+
+.obsidian-mood-board .recent-name {
+    font-size: 12.5px;
+    color: var(--fd-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    font-family: var(--fd-serif);
+    letter-spacing: 0.3px;
+}
+
+.obsidian-mood-board .recent-time {
+    font-size: 10.5px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* =================================================================
+   主题预设：通过 data-theme 切换整体配色
+   ================================================================= */
+
+/* === 抹茶森系（默认）=== */
+.obsidian-mood-board[data-theme="moss"] {
+    /* 已有默认值，无需重复 */
+}
+
+/* === 大地暖意 — 杏仁奶咖 · 雾感焦糖 === */
+.obsidian-mood-board[data-theme="earth"] {
+    --fd-bg: #f5eee2;
+    --fd-bg-alt: #ede4d2;
+    --fd-card: #faf3e6;
+    --fd-card-soft: #ece2cd;
+    --fd-card-hover: #fbf6ec;
+    --fd-border: #d8cab1;
+    --fd-border-soft: #e3d6bf;
+    --fd-border-strong: #beae8f;
+    --fd-text: #4a3a2b;
+    --fd-text-soft: #8a7660;
+    --fd-text-muted: #b3a08a;
+    --fd-accent: #c89472;
+    --fd-accent-2: #a87856;
+    --fd-accent-soft: #e6c8a8;
+    --fd-accent-bg: rgba(200, 148, 114, 0.12);
+    --fd-warm: #c9a87c;
+    --fd-warm-2: #a08660;
+    --fd-warm-soft: #ead8b8;
+    --fd-rust: #b8775e;
+    --fd-rust-soft: rgba(184, 119, 94, 0.12);
+    --fd-dusk: #b09a8a;
+    --fd-leaf: #a08660;
+    --fd-overdue: #a86850;
+}
+.theme-dark .obsidian-mood-board[data-theme="earth"] {
+    --fd-bg: #1c1812;
+    --fd-bg-alt: #252018;
+    --fd-card: #28221a;
+    --fd-card-soft: #332b1f;
+    --fd-card-hover: #3a3024;
+    --fd-border: #4a4038;
+    --fd-border-soft: #3a3228;
+    --fd-text: #ede4d0;
+    --fd-text-soft: #b8a890;
+    --fd-text-muted: #887868;
+    --fd-accent: #d4ad85;
+    --fd-accent-2: #b58965;
+    --fd-accent-soft: #6a4f2a;
+    --fd-accent-bg: rgba(212, 173, 133, 0.14);
+}
+
+/* === 春日少女 — 雾感玫瑰马卡龙（低饱和、奶油感）=== */
+.obsidian-mood-board[data-theme="prism"] {
+    --fd-bg: #f7eef0;
+    --fd-bg-alt: #f0e3e6;
+    --fd-card: #fcf5f6;
+    --fd-card-soft: #efe1e4;
+    --fd-card-hover: #fdf9f9;
+    --fd-border: #e6d2d6;
+    --fd-border-soft: #efdee2;
+    --fd-border-strong: #d0b3b9;
+    --fd-text: #50373e;
+    --fd-text-soft: #946d76;
+    --fd-text-muted: #b89aa0;
+    --fd-accent: #c89aa6;
+    --fd-accent-2: #a77c89;
+    --fd-accent-soft: #e6c9d0;
+    --fd-accent-bg: rgba(200, 154, 166, 0.13);
+    --fd-warm: #d9b6a4;
+    --fd-warm-2: #b8907c;
+    --fd-warm-soft: #ead9cf;
+    --fd-rust: #c98a8a;
+    --fd-rust-soft: rgba(201, 138, 138, 0.12);
+    --fd-dusk: #b89cb3;
+    --fd-leaf: #a77c89;
+    --fd-overdue: #b87878;
+}
+.theme-dark .obsidian-mood-board[data-theme="prism"] {
+    --fd-bg: #2a1f24;
+    --fd-bg-alt: #322830;
+    --fd-card: #332834;
+    --fd-card-soft: #3b3038;
+    --fd-card-hover: #423641;
+    --fd-border: #54454f;
+    --fd-border-soft: #463847;
+    --fd-text: #f0dde2;
+    --fd-text-soft: #be9da4;
+    --fd-text-muted: #8c6f76;
+    --fd-accent: #d4a8b3;
+    --fd-accent-2: #b8848e;
+    --fd-accent-soft: #6a4855;
+    --fd-accent-bg: rgba(212, 168, 179, 0.15);
+}
+
+/* === 北欧简约 — 雾蓝灰白马卡龙 === */
+.obsidian-mood-board[data-theme="nordic"] {
+    --fd-bg: #f3f5f7;
+    --fd-bg-alt: #e9edf1;
+    --fd-card: #fafbfc;
+    --fd-card-soft: #eaeef2;
+    --fd-card-hover: #ffffff;
+    --fd-border: #d5dde4;
+    --fd-border-soft: #e2e8ee;
+    --fd-border-strong: #b8c5d0;
+    --fd-text: #2c3a45;
+    --fd-text-soft: #6a7884;
+    --fd-text-muted: #9aa5b0;
+    --fd-accent: #8aa5bc;
+    --fd-accent-2: #6c8aa3;
+    --fd-accent-soft: #c2d2dc;
+    --fd-accent-bg: rgba(138, 165, 188, 0.12);
+    --fd-warm: #b5bdc6;
+    --fd-warm-2: #8a96a0;
+    --fd-warm-soft: #d6dde3;
+    --fd-rust: #b88a8a;
+    --fd-rust-soft: rgba(184, 138, 138, 0.12);
+    --fd-dusk: #9a93b8;
+    --fd-leaf: #6c8aa3;
+    --fd-overdue: #a87878;
+}
+.theme-dark .obsidian-mood-board[data-theme="nordic"] {
+    --fd-bg: #1a2330;
+    --fd-bg-alt: #232d3c;
+    --fd-card: #243042;
+    --fd-card-soft: #2c384c;
+    --fd-card-hover: #344056;
+    --fd-border: #3a4658;
+    --fd-border-soft: #2f3a4b;
+    --fd-text: #dde5ed;
+    --fd-text-soft: #95a4b3;
+    --fd-text-muted: #6b7889;
+    --fd-accent: #9bb5cc;
+    --fd-accent-2: #7a99b3;
+    --fd-accent-soft: #3d556e;
+    --fd-accent-bg: rgba(155, 181, 204, 0.13);
+}
+
+/* === 极光夜空 — 雾灰板岩 + 雾紫调（深色高级感，低饱和）=== */
+.obsidian-mood-board[data-theme="aurora"] {
+    --fd-bg: #15172a;
+    --fd-bg-alt: #1c1e35;
+    --fd-card: #1f2238;
+    --fd-card-soft: #262943;
+    --fd-card-hover: #2c2f4c;
+    --fd-border: #353956;
+    --fd-border-soft: #2a2d47;
+    --fd-border-strong: #4e5378;
+    --fd-text: #d8d6e8;
+    --fd-text-soft: #9c98b8;
+    --fd-text-muted: #6a677f;
+    --fd-accent: #8a83b0;
+    --fd-accent-2: #706a98;
+    --fd-accent-soft: #3a3658;
+    --fd-accent-bg: rgba(138, 131, 176, 0.13);
+    --fd-warm: #7a98a8;
+    --fd-warm-2: #5d7b8b;
+    --fd-warm-soft: #2a3a48;
+    --fd-rust: #b5848e;
+    --fd-rust-soft: rgba(181, 132, 142, 0.14);
+    --fd-dusk: #a08fb3;
+    --fd-leaf: #8a83b0;
+    --fd-overdue: #b5848e;
+}
+
+.obsidian-mood-board[data-theme="aurora"] {
+    background-image:
+        radial-gradient(ellipse 50% 35% at 12% 5%, rgba(138, 131, 176, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 35% at 88% 95%, rgba(122, 152, 168, 0.07) 0%, transparent 55%);
+}
+
+/* ===== 习惯：增删 ===== */
+.obsidian-mood-board .habit-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+.obsidian-mood-board .habit-add-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--fd-border-soft);
+}
+
+.obsidian-mood-board .habit-input {
+    min-width: 0;
+}
+
+.obsidian-mood-board .habit-del {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.obsidian-mood-board .habit-row:hover .habit-del {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .obsidian-mood-board .habit-del { opacity: 1; }
+}
+
+/* ===== 日记历史 ===== */
+.obsidian-mood-board .diary-history-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--fd-border-soft);
+}
+
+.obsidian-mood-board .diary-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.obsidian-mood-board .diary-history-label {
+    font-size: 12px;
+    color: var(--fd-text-soft);
+    letter-spacing: 2px;
+    font-family: var(--fd-serif);
+}
+
+.obsidian-mood-board .diary-history-label::before {
+    content: "⌖ ";
+    color: var(--fd-accent);
+}
+
+.obsidian-mood-board .diary-history-count {
+    font-size: 11px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.5px;
+    padding: 2px 10px;
+    background: var(--fd-card-soft);
+    border-radius: 999px;
+}
+
+.obsidian-mood-board .diary-history-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.obsidian-mood-board .diary-history-scroll::-webkit-scrollbar { width: 4px; }
+.obsidian-mood-board .diary-history-scroll::-webkit-scrollbar-thumb {
+    background: var(--fd-border);
+    border-radius: 4px;
+}
+
+.obsidian-mood-board .diary-history-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: var(--fd-card-soft);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 32px;
+}
+
+.obsidian-mood-board .diary-history-item:hover {
+    background: var(--fd-card);
+    border-color: var(--fd-border-soft);
+    transform: translateX(2px);
+    box-shadow: var(--fd-shadow-xs);
+}
+
+.obsidian-mood-board .diary-history-item.active {
+    background: var(--fd-accent-bg);
+    border-color: var(--fd-accent-soft);
+}
+
+.obsidian-mood-board .diary-history-item.active .diary-history-md {
+    color: var(--fd-accent-2);
+}
+
+.obsidian-mood-board .diary-history-date {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    min-width: auto;
+    line-height: 1.1;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .diary-history-md {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .diary-history-year {
+    font-size: 9.5px;
+    color: var(--fd-text-muted);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .diary-history-week {
+    font-size: 10px;
+    color: var(--fd-text-soft);
+    background: var(--fd-card);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--fd-border-soft);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.obsidian-mood-board .diary-history-preview {
+    flex: 1;
+    font-size: 11.5px;
+    color: var(--fd-text-soft);
+    font-family: var(--fd-serif);
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+/* ===== 论文与项目 ===== */
+.obsidian-mood-board .project-add-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+@media (min-width: 500px) {
+    .obsidian-mood-board .project-add-row {
+        grid-template-columns: 1fr auto auto;
+    }
+}
+
+.obsidian-mood-board .project-input { min-width: 0; }
+
+.obsidian-mood-board .project-type-select {
+    width: 100px;
+    min-width: 100px;
+}
+
+@media (max-width: 499px) {
+    .obsidian-mood-board .project-type-select { width: 100%; }
+}
+
+.obsidian-mood-board .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.obsidian-mood-board .project-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 12px;
+    background: var(--fd-card-soft);
+    border: 1px solid var(--fd-border-soft);
+    border-left: 3px solid var(--fd-accent);
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.obsidian-mood-board .project-item:hover {
+    background: var(--fd-card);
+    box-shadow: var(--fd-shadow-xs);
+    transform: translateX(2px);
+}
+
+.obsidian-mood-board .project-item.project-status-暂停 {
+    border-left-color: var(--fd-warm);
+    opacity: 0.88;
+}
+
+.obsidian-mood-board .project-item.project-status-未开始 {
+    border-left-color: var(--fd-text-muted);
+    opacity: 0.85;
+}
+
+.obsidian-mood-board .project-item.project-status-已完成 {
+    border-left-color: var(--fd-leaf);
+    opacity: 0.75;
+}
+
+.obsidian-mood-board .project-item.overdue {
+    border-left-color: var(--fd-overdue);
+    background: linear-gradient(90deg, rgba(185, 90, 63, 0.06) 0%, var(--fd-card-soft) 30%);
+}
+
+.obsidian-mood-board .project-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.obsidian-mood-board .project-type-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.obsidian-mood-board .project-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.obsidian-mood-board .project-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--fd-text);
+    font-family: var(--fd-serif);
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: color 0.2s;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.obsidian-mood-board .project-title:hover { color: var(--fd-accent-2); }
+
+.obsidian-mood-board .project-item.project-status-已完成 .project-title {
+    text-decoration: line-through;
+    text-decoration-color: var(--fd-text-muted);
+}
+
+.obsidian-mood-board .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.obsidian-mood-board .project-status-chip {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.obsidian-mood-board .project-status-chip.status-进行中 {
+    background: rgba(135, 169, 107, 0.15);
+    color: var(--fd-accent-2);
+    border: 1px solid var(--fd-accent-soft);
+}
+
+.obsidian-mood-board .project-status-chip.status-暂停 {
+    background: rgba(201, 168, 124, 0.18);
+    color: var(--fd-warm-2);
+    border: 1px solid rgba(201, 168, 124, 0.4);
+}
+
+.obsidian-mood-board .project-status-chip.status-未开始 {
+    background: var(--fd-card);
+    color: var(--fd-text-soft);
+    border: 1px solid var(--fd-border-soft);
+}
+
+.obsidian-mood-board .project-status-chip.status-已完成 {
+    background: rgba(107, 142, 78, 0.15);
+    color: var(--fd-leaf);
+    border: 1px solid rgba(107, 142, 78, 0.35);
+}
+
+.obsidian-mood-board .project-deadline {
+    font-size: 11px;
+    padding: 2px 9px;
+    background: var(--fd-card);
+    border: 1px solid var(--fd-border-soft);
+    border-radius: 999px;
+    color: var(--fd-text-soft);
+    letter-spacing: 0.5px;
+}
+
+.obsidian-mood-board .project-deadline.overdue {
+    background: var(--fd-rust-soft);
+    color: var(--fd-overdue);
+    border-color: rgba(185, 90, 63, 0.3);
+}
+
+.obsidian-mood-board .project-has-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--fd-text-muted);
+    cursor: help;
+    padding: 2px 9px;
+    background: var(--fd-card);
+    border-radius: 999px;
+    border: 1px solid var(--fd-border-soft);
+}
+
+.obsidian-mood-board .project-has-note svg {
+    width: 11px !important;
+    height: 11px !important;
+}
+
+.obsidian-mood-board .project-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.obsidian-mood-board .project-item:hover .project-actions {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .obsidian-mood-board .project-actions { opacity: 1; }
+}
+
+.obsidian-mood-board .project-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.obsidian-mood-board .project-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--fd-border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+.obsidian-mood-board .project-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--fd-accent) 0%, var(--fd-leaf) 100%);
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.obsidian-mood-board .project-progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.25) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    animation: fd-shine 2s ease-in-out infinite;
+}
+
+@keyframes fd-shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.obsidian-mood-board .project-progress-fill.status-暂停 {
+    background: linear-gradient(90deg, var(--fd-warm) 0%, var(--fd-warm-2) 100%);
+}
+
+.obsidian-mood-board .project-progress-fill.status-暂停::after { display: none; }
+
+.obsidian-mood-board .project-progress-fill.status-已完成 {
+    background: linear-gradient(90deg, var(--fd-leaf) 0%, var(--fd-accent-2) 100%);
+}
+
+.obsidian-mood-board .project-progress-fill.status-已完成::after { display: none; }
+
+.obsidian-mood-board .project-progress-fill.status-未开始 {
+    background: var(--fd-text-muted);
+}
+
+.obsidian-mood-board .project-progress-fill.status-未开始::after { display: none; }
+
+.obsidian-mood-board .project-progress-text {
+    font-size: 12px;
+    color: var(--fd-text-soft);
+    font-family: var(--fd-serif);
+    min-width: 40px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.obsidian-mood-board .projects-card::before {
+    background: linear-gradient(90deg, #b8869a 0%, #c87856 60%, transparent 100%);
+}
+
+/* ===== 折叠 / 展开 ===== */
+.obsidian-mood-board .collapse-toggle {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    color: var(--fd-text-muted);
+    opacity: 0.55;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s, color 0.2s;
+}
+
+.obsidian-mood-board .collapse-toggle:hover {
+    opacity: 1;
+    color: var(--fd-accent);
+    background: var(--fd-accent-bg);
+}
+
+.obsidian-mood-board .collapse-toggle svg {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+.obsidian-mood-board .dashboard-card.is-collapsed .collapse-toggle {
+    transform: rotate(180deg);
+}
+
+.obsidian-mood-board .dashboard-card.is-collapsed > *:not(.card-header) {
+    display: none;
+}
+
+.obsidian-mood-board .dashboard-card.is-collapsed {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.obsidian-mood-board .dashboard-card.is-collapsed .card-header {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* 折叠状态下卡片左侧加一根强调色细线作为"被折叠"的角标 */
+.obsidian-mood-board .dashboard-card.is-collapsed {
+    background: linear-gradient(
+        to right,
+        var(--fd-accent-bg) 0,
+        var(--fd-accent-bg) 3px,
+        var(--fd-card) 3px,
+        var(--fd-card) 100%
+    );
+}
