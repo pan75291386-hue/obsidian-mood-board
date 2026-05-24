@@ -1890,19 +1890,21 @@
     }
 }
 
-.obsidian-mood-board .dashboard-card {
-    animation: fd-fade-in 0.4s ease backwards;
+/* 入场动画仅在首次加载时跑（.first-load 由 JS 添加 ~0.6s 后移除）
+   局部刷新（refreshCard）时不会有该类，所以不会有重复的渐入动画 */
+.obsidian-mood-board.first-load .dashboard-card {
+    animation: fd-fade-in 0.35s ease backwards;
 }
 
-.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(1) { animation-delay: 0.05s; }
-.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(2) { animation-delay: 0.12s; }
-.obsidian-mood-board .dashboard-col > .dashboard-card:nth-child(3) { animation-delay: 0.18s; }
+.obsidian-mood-board.first-load .dashboard-col > .dashboard-card:nth-child(1) { animation-delay: 0.04s; }
+.obsidian-mood-board.first-load .dashboard-col > .dashboard-card:nth-child(2) { animation-delay: 0.10s; }
+.obsidian-mood-board.first-load .dashboard-col > .dashboard-card:nth-child(3) { animation-delay: 0.15s; }
 
-.obsidian-mood-board .overview-item { animation: fd-fade-in 0.4s ease backwards; }
-.obsidian-mood-board .overview-bar > .overview-item:nth-child(1) { animation-delay: 0.03s; }
-.obsidian-mood-board .overview-bar > .overview-item:nth-child(2) { animation-delay: 0.06s; }
-.obsidian-mood-board .overview-bar > .overview-item:nth-child(3) { animation-delay: 0.09s; }
-.obsidian-mood-board .overview-bar > .overview-item:nth-child(4) { animation-delay: 0.12s; }
+.obsidian-mood-board.first-load .overview-item { animation: fd-fade-in 0.3s ease backwards; }
+.obsidian-mood-board.first-load .overview-bar > .overview-item:nth-child(1) { animation-delay: 0.02s; }
+.obsidian-mood-board.first-load .overview-bar > .overview-item:nth-child(2) { animation-delay: 0.05s; }
+.obsidian-mood-board.first-load .overview-bar > .overview-item:nth-child(3) { animation-delay: 0.08s; }
+.obsidian-mood-board.first-load .overview-bar > .overview-item:nth-child(4) { animation-delay: 0.11s; }
 
 /* 隐藏数字箭头 */
 .obsidian-mood-board input[type="number"]::-webkit-inner-spin-button,
@@ -2110,72 +2112,35 @@
     accent-color: #9eb487;
 }
 
-/* ===== 心情 + 涂鸦绑定卡片 ===== */
-.obsidian-mood-board .mood-item.has-sketch {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 8px;
-    border-radius: 10px;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    gap: 6px;
-    background: var(--fd-card);
-    border: 1px solid var(--fd-border-soft);
-    border-left: 3px solid var(--fd-accent);
-    box-shadow: var(--fd-shadow-xs);
-}
-
-.obsidian-mood-board .mood-item.has-sketch:hover {
-    border-color: var(--fd-accent-soft);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.obsidian-mood-board .mood-item-row {
-    display: flex;
+/* ===== 心情历史里的涂鸦角标（缩略图已隐藏，详情在弹窗里）===== */
+.obsidian-mood-board .mood-sketch-badge {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border-radius: 50%;
+    background: var(--fd-accent-bg);
+    color: var(--fd-accent);
+    margin-left: 2px;
+    transition: transform 0.15s ease;
+    pointer-events: none;
 }
 
-.obsidian-mood-board .mood-item.has-sketch .mood-emoji {
-    font-size: 18px;
+.obsidian-mood-board .mood-sketch-badge svg {
+    width: 9px !important;
+    height: 9px !important;
 }
 
-.obsidian-mood-board .mood-item.has-sketch .mood-note {
-    max-width: none;
-    white-space: normal;
-    font-size: 12.5px;
-    line-height: 1.5;
-}
-
-.obsidian-mood-board .mood-sketch-thumb {
-    width: 100%;
-    height: 130px;
-    object-fit: contain;
-    background: linear-gradient(135deg, var(--fd-card-soft) 0%, var(--fd-bg) 100%);
-    border: 1px solid var(--fd-border-soft);
-    border-radius: 7px;
-    cursor: zoom-in;
-    transition: all 0.25s;
-    display: block;
-}
-
-.obsidian-mood-board .mood-sketch-thumb:hover {
-    border-color: var(--fd-accent);
-    transform: scale(1.01);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+.obsidian-mood-board .mood-item:hover .mood-sketch-badge {
+    transform: scale(1.12);
+    background: var(--fd-accent-soft);
+    color: var(--fd-card);
 }
 
 .obsidian-mood-board .mood-item .mood-del {
-    align-self: flex-end;
     margin-left: auto;
-}
-
-/* 当有涂鸦时，让 mood-group 把这条 item 单独成行 */
-.obsidian-mood-board .mood-group:has(.mood-item.has-sketch) .mood-items {
-    flex-direction: column;
-    align-items: stretch;
 }
 
 /* ===== 弹窗内的涂鸦画板 ===== */
@@ -2327,6 +2292,91 @@
     content: "·";
     color: #87a96b;
     margin-right: 2px;
+}
+
+/* 日记编辑模式 */
+.fd-modal.diary-view .diary-edit-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 4px 0 8px;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+.fd-modal.diary-view .diary-edit-textarea {
+    width: 100%;
+    min-height: 240px;
+    max-height: 50vh;
+    resize: vertical;
+    padding: 14px 16px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+    font-size: 14px;
+    line-height: 1.85;
+    letter-spacing: 0.5px;
+    color: var(--text-normal);
+    outline: none;
+    transition: border-color 0.2s ease;
+    margin-bottom: 10px;
+}
+
+.fd-modal.diary-view .diary-edit-textarea:focus {
+    border-color: #87a96b;
+    box-shadow: 0 0 0 3px rgba(135, 169, 107, 0.1);
+}
+
+/* ===== 心情详情回看弹窗（只读）===== */
+.fd-modal.mood-view .mood-view-emojis {
+    text-align: center;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: 6px;
+    margin: 10px 0 6px;
+}
+
+.fd-modal.mood-view .mood-view-labels {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    letter-spacing: 2.5px;
+    font-family: "Noto Serif SC", serif;
+    font-style: italic;
+}
+
+.fd-modal.mood-view .mood-view-note-text {
+    padding: 12px 16px;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+    font-size: 14px;
+    line-height: 1.85;
+    letter-spacing: 0.5px;
+    white-space: pre-wrap;
+    color: var(--text-normal);
+    margin-bottom: 6px;
+}
+
+.fd-modal.mood-view .mood-view-sketch {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    background: #fdfaf3;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    margin: 6px 0 4px;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.fd-modal.mood-view .mood-view-sketch:hover {
+    transform: scale(1.01);
+    border-color: var(--interactive-accent);
 }
 
 /* 心情画廊弹窗（点击缩略图放大）*/
@@ -2588,171 +2638,231 @@
    主题预设：通过 data-theme 切换整体配色
    ================================================================= */
 
-/* === 抹茶森系（默认）=== */
-.obsidian-mood-board[data-theme="moss"] {
-    /* 已有默认值，无需重复 */
-}
-
-/* === 大地暖意 — 杏仁奶咖 · 雾感焦糖 === */
-.obsidian-mood-board[data-theme="earth"] {
-    --fd-bg: #f5eee2;
-    --fd-bg-alt: #ede4d2;
-    --fd-card: #faf3e6;
-    --fd-card-soft: #ece2cd;
-    --fd-card-hover: #fbf6ec;
-    --fd-border: #d8cab1;
-    --fd-border-soft: #e3d6bf;
-    --fd-border-strong: #beae8f;
-    --fd-text: #4a3a2b;
-    --fd-text-soft: #8a7660;
-    --fd-text-muted: #b3a08a;
-    --fd-accent: #c89472;
-    --fd-accent-2: #a87856;
-    --fd-accent-soft: #e6c8a8;
-    --fd-accent-bg: rgba(200, 148, 114, 0.12);
-    --fd-warm: #c9a87c;
-    --fd-warm-2: #a08660;
-    --fd-warm-soft: #ead8b8;
-    --fd-rust: #b8775e;
-    --fd-rust-soft: rgba(184, 119, 94, 0.12);
-    --fd-dusk: #b09a8a;
-    --fd-leaf: #a08660;
-    --fd-overdue: #a86850;
-}
-.theme-dark .obsidian-mood-board[data-theme="earth"] {
-    --fd-bg: #1c1812;
-    --fd-bg-alt: #252018;
-    --fd-card: #28221a;
-    --fd-card-soft: #332b1f;
-    --fd-card-hover: #3a3024;
-    --fd-border: #4a4038;
-    --fd-border-soft: #3a3228;
-    --fd-text: #ede4d0;
-    --fd-text-soft: #b8a890;
-    --fd-text-muted: #887868;
-    --fd-accent: #d4ad85;
-    --fd-accent-2: #b58965;
-    --fd-accent-soft: #6a4f2a;
-    --fd-accent-bg: rgba(212, 173, 133, 0.14);
-}
-
-/* === 春日少女 — 雾感玫瑰马卡龙（低饱和、奶油感）=== */
-.obsidian-mood-board[data-theme="prism"] {
-    --fd-bg: #f7eef0;
-    --fd-bg-alt: #f0e3e6;
-    --fd-card: #fcf5f6;
-    --fd-card-soft: #efe1e4;
-    --fd-card-hover: #fdf9f9;
-    --fd-border: #e6d2d6;
-    --fd-border-soft: #efdee2;
-    --fd-border-strong: #d0b3b9;
-    --fd-text: #50373e;
-    --fd-text-soft: #946d76;
-    --fd-text-muted: #b89aa0;
-    --fd-accent: #c89aa6;
-    --fd-accent-2: #a77c89;
-    --fd-accent-soft: #e6c9d0;
-    --fd-accent-bg: rgba(200, 154, 166, 0.13);
-    --fd-warm: #d9b6a4;
-    --fd-warm-2: #b8907c;
-    --fd-warm-soft: #ead9cf;
-    --fd-rust: #c98a8a;
-    --fd-rust-soft: rgba(201, 138, 138, 0.12);
-    --fd-dusk: #b89cb3;
-    --fd-leaf: #a77c89;
-    --fd-overdue: #b87878;
-}
-.theme-dark .obsidian-mood-board[data-theme="prism"] {
-    --fd-bg: #2a1f24;
-    --fd-bg-alt: #322830;
-    --fd-card: #332834;
-    --fd-card-soft: #3b3038;
-    --fd-card-hover: #423641;
-    --fd-border: #54454f;
-    --fd-border-soft: #463847;
-    --fd-text: #f0dde2;
-    --fd-text-soft: #be9da4;
-    --fd-text-muted: #8c6f76;
-    --fd-accent: #d4a8b3;
-    --fd-accent-2: #b8848e;
-    --fd-accent-soft: #6a4855;
-    --fd-accent-bg: rgba(212, 168, 179, 0.15);
-}
-
-/* === 北欧简约 — 雾蓝灰白马卡龙 === */
-.obsidian-mood-board[data-theme="nordic"] {
-    --fd-bg: #f3f5f7;
-    --fd-bg-alt: #e9edf1;
-    --fd-card: #fafbfc;
-    --fd-card-soft: #eaeef2;
+/* === 森林晨雾 · Mossy Dawn — 深苔绿 ↔ 焦橘陶土 ===
+   撞色逻辑：一冷一暖的互补色。橘色只在保存/删除/警示时出现，越少越有冲击力 */
+.obsidian-mood-board[data-theme="dawn"] {
+    --fd-bg: #f4f1ea;
+    --fd-bg-alt: #ebe6d8;
+    --fd-card: #fffef9;
+    --fd-card-soft: #efeae0;
     --fd-card-hover: #ffffff;
-    --fd-border: #d5dde4;
-    --fd-border-soft: #e2e8ee;
-    --fd-border-strong: #b8c5d0;
-    --fd-text: #2c3a45;
-    --fd-text-soft: #6a7884;
-    --fd-text-muted: #9aa5b0;
-    --fd-accent: #8aa5bc;
-    --fd-accent-2: #6c8aa3;
-    --fd-accent-soft: #c2d2dc;
-    --fd-accent-bg: rgba(138, 165, 188, 0.12);
-    --fd-warm: #b5bdc6;
-    --fd-warm-2: #8a96a0;
-    --fd-warm-soft: #d6dde3;
-    --fd-rust: #b88a8a;
-    --fd-rust-soft: rgba(184, 138, 138, 0.12);
-    --fd-dusk: #9a93b8;
-    --fd-leaf: #6c8aa3;
-    --fd-overdue: #a87878;
-}
-.theme-dark .obsidian-mood-board[data-theme="nordic"] {
-    --fd-bg: #1a2330;
-    --fd-bg-alt: #232d3c;
-    --fd-card: #243042;
-    --fd-card-soft: #2c384c;
-    --fd-card-hover: #344056;
-    --fd-border: #3a4658;
-    --fd-border-soft: #2f3a4b;
-    --fd-text: #dde5ed;
-    --fd-text-soft: #95a4b3;
-    --fd-text-muted: #6b7889;
-    --fd-accent: #9bb5cc;
-    --fd-accent-2: #7a99b3;
-    --fd-accent-soft: #3d556e;
-    --fd-accent-bg: rgba(155, 181, 204, 0.13);
+    --fd-border: #d9d2be;
+    --fd-border-soft: #e5dccc;
+    --fd-border-strong: #b8b0a0;
+    --fd-text: #2d2a26;
+    --fd-text-soft: #7a736a;
+    --fd-text-muted: #aba396;
+    --fd-accent: #3d5a3f;
+    --fd-accent-2: #2c4530;
+    --fd-accent-soft: #a8b89c;
+    --fd-accent-bg: rgba(61, 90, 63, 0.10);
+    --fd-warm: #d4654a;
+    --fd-warm-2: #b14d32;
+    --fd-warm-soft: #f0c8b8;
+    --fd-rust: #d4654a;
+    --fd-rust-soft: rgba(212, 101, 74, 0.12);
+    --fd-dusk: #b8b0a0;
+    --fd-leaf: #3d5a3f;
+    --fd-overdue: #b14d32;
 }
 
-/* === 极光夜空 — 雾灰板岩 + 雾紫调（深色高级感，低饱和）=== */
-.obsidian-mood-board[data-theme="aurora"] {
-    --fd-bg: #15172a;
-    --fd-bg-alt: #1c1e35;
-    --fd-card: #1f2238;
-    --fd-card-soft: #262943;
-    --fd-card-hover: #2c2f4c;
-    --fd-border: #353956;
-    --fd-border-soft: #2a2d47;
-    --fd-border-strong: #4e5378;
-    --fd-text: #d8d6e8;
-    --fd-text-soft: #9c98b8;
-    --fd-text-muted: #6a677f;
-    --fd-accent: #8a83b0;
-    --fd-accent-2: #706a98;
-    --fd-accent-soft: #3a3658;
-    --fd-accent-bg: rgba(138, 131, 176, 0.13);
-    --fd-warm: #7a98a8;
-    --fd-warm-2: #5d7b8b;
-    --fd-warm-soft: #2a3a48;
-    --fd-rust: #b5848e;
-    --fd-rust-soft: rgba(181, 132, 142, 0.14);
-    --fd-dusk: #a08fb3;
-    --fd-leaf: #8a83b0;
-    --fd-overdue: #b5848e;
+/* === 京都茶室 · Kyoto Sabi — 抹茶 + 漆黑 + 朱漆红 ===
+   撞色逻辑：日本"差し色"——朱漆红只用于最重要的标记（火苗连击、最高优先级） */
+.obsidian-mood-board[data-theme="sabi"] {
+    --fd-bg: #ede6d6;
+    --fd-bg-alt: #e2dac6;
+    --fd-card: #f7f2e4;
+    --fd-card-soft: #e5decb;
+    --fd-card-hover: #fbf7ea;
+    --fd-border: #c5b998;
+    --fd-border-soft: #d5c9ac;
+    --fd-border-strong: #1a1a1a;
+    --fd-text: #1a1a1a;
+    --fd-text-soft: #3d3833;
+    --fd-text-muted: #8b8275;
+    --fd-accent: #5c6e58;
+    --fd-accent-2: #475544;
+    --fd-accent-soft: #b5bfae;
+    --fd-accent-bg: rgba(92, 110, 88, 0.10);
+    --fd-warm: #c44536;
+    --fd-warm-2: #a03828;
+    --fd-warm-soft: #f0c0b8;
+    --fd-rust: #c44536;
+    --fd-rust-soft: rgba(196, 69, 54, 0.12);
+    --fd-dusk: #6b6258;
+    --fd-leaf: #5c6e58;
+    --fd-overdue: #c44536;
 }
 
-.obsidian-mood-board[data-theme="aurora"] {
+/* === 暮色微醺 · Dusk Bloom — 烟紫 + 蜜桃橙 + 薄荷 ===
+   撞色逻辑：非对称邻近撞色 + 一抹薄荷做冷点，避免甜腻 */
+.obsidian-mood-board[data-theme="dusk"] {
+    --fd-bg: #f5efe8;
+    --fd-bg-alt: #ece3d7;
+    --fd-card: #fffcf7;
+    --fd-card-soft: #efe6d8;
+    --fd-card-hover: #fffefa;
+    --fd-border: #d9cdb9;
+    --fd-border-soft: #e5dbc8;
+    --fd-border-strong: #b3a692;
+    --fd-text: #3f3b45;
+    --fd-text-soft: #8b8095;
+    --fd-text-muted: #b0a8b5;
+    --fd-accent: #6b5e7f;
+    --fd-accent-2: #4f4660;
+    --fd-accent-soft: #c5bad0;
+    --fd-accent-bg: rgba(107, 94, 127, 0.11);
+    --fd-warm: #e8a87c;
+    --fd-warm-2: #c58858;
+    --fd-warm-soft: #f5d5be;
+    --fd-rust: #c38d9e;
+    --fd-rust-soft: rgba(195, 141, 158, 0.13);
+    --fd-dusk: #c38d9e;
+    --fd-leaf: #85b79d;
+    --fd-overdue: #c5775e;
+}
+
+/* === 海雾松烟 · Coastal Pine — 深海松绿 + 哑光陈金 ===
+   撞色逻辑：博物馆配色。金做旧不闪亮，用在评分星星 / 习惯完成图标 */
+.obsidian-mood-board[data-theme="coastal"] {
+    --fd-bg: #efeae0;
+    --fd-bg-alt: #e5decb;
+    --fd-card: #faf6ec;
+    --fd-card-soft: #e8e0cc;
+    --fd-card-hover: #fffbf0;
+    --fd-border: #ccc4ae;
+    --fd-border-soft: #dcd5c0;
+    --fd-border-strong: #2c4a52;
+    --fd-text: #1f2d30;
+    --fd-text-soft: #6e7a7d;
+    --fd-text-muted: #9da8ab;
+    --fd-accent: #2c4a52;
+    --fd-accent-2: #1a3138;
+    --fd-accent-soft: #8fa8a6;
+    --fd-accent-bg: rgba(44, 74, 82, 0.10);
+    --fd-warm: #c9a961;
+    --fd-warm-2: #a48848;
+    --fd-warm-soft: #e8dbb3;
+    --fd-rust: #b8503c;
+    --fd-rust-soft: rgba(184, 80, 60, 0.12);
+    --fd-dusk: #8fa8a6;
+    --fd-leaf: #2c4a52;
+    --fd-overdue: #b8503c;
+}
+
+/* === 稻田秋分 · Harvest Field — 焦糖棕 + 深松绿 + 芥末黄 ===
+   撞色逻辑：大地系节奏感。绛红仅作过期警示 */
+.obsidian-mood-board[data-theme="harvest"] {
+    --fd-bg: #f2ebdc;
+    --fd-bg-alt: #e8dec9;
+    --fd-card: #fffbf0;
+    --fd-card-soft: #ece2cd;
+    --fd-card-hover: #fffef8;
+    --fd-border: #cfc2a4;
+    --fd-border-soft: #dfd3b8;
+    --fd-border-strong: #7d6b47;
+    --fd-text: #3d2f1f;
+    --fd-text-soft: #85775e;
+    --fd-text-muted: #ada08a;
+    --fd-accent: #7d6b47;
+    --fd-accent-2: #5c4f35;
+    --fd-accent-soft: #c8b68c;
+    --fd-accent-bg: rgba(125, 107, 71, 0.11);
+    --fd-warm: #d9a441;
+    --fd-warm-2: #b0832c;
+    --fd-warm-soft: #edd699;
+    --fd-rust: #a63a3a;
+    --fd-rust-soft: rgba(166, 58, 58, 0.10);
+    --fd-dusk: #c8b68c;
+    --fd-leaf: #3a6b4f;
+    --fd-overdue: #a63a3a;
+}
+/* === 宣纸墨色 — 米黄宣纸 + 浓墨 · 东方雅致 === */
+.obsidian-mood-board[data-theme="ink"] {
+    --fd-bg: #f0e9dd;
+    --fd-bg-alt: #e7dfd0;
+    --fd-card: #f8f1e2;
+    --fd-card-soft: #e6ddc8;
+    --fd-card-hover: #fcf5e6;
+    --fd-border: #c5b89c;
+    --fd-border-soft: #d4c8ad;
+    --fd-border-strong: #9c8e72;
+    --fd-text: #1f1a12;
+    --fd-text-soft: #5a5044;
+    --fd-text-muted: #948876;
+    --fd-accent: #4a4036;
+    --fd-accent-2: #2d2520;
+    --fd-accent-soft: #a8997f;
+    --fd-accent-bg: rgba(74, 64, 54, 0.08);
+    --fd-warm: #8b6f4d;
+    --fd-warm-2: #6b5538;
+    --fd-warm-soft: #d8c89e;
+    --fd-rust: #9a5e48;
+    --fd-rust-soft: rgba(154, 94, 72, 0.10);
+    --fd-dusk: #8c7a76;
+    --fd-leaf: #5a5040;
+    --fd-overdue: #8b4a36;
+}
+
+/* === 亚麻深蓝 · Linen & Indigo — 亚麻米 + 深靛蓝 + 黄铜 ===
+   撞色逻辑：暖亚麻底色 + 冷深靛主色（暖冷张力）+ 哑光黄铜点睛 */
+.obsidian-mood-board[data-theme="linen"] {
+    --fd-bg: #efe9d8;
+    --fd-bg-alt: #e3dcc8;
+    --fd-card: #f8f3e3;
+    --fd-card-soft: #e7dfc9;
+    --fd-card-hover: #fbf7ea;
+    --fd-border: #c9bd9f;
+    --fd-border-soft: #d8ceb4;
+    --fd-border-strong: #2c3e5c;
+    --fd-text: #1f2230;
+    --fd-text-soft: #5b6378;
+    --fd-text-muted: #9098a8;
+    --fd-accent: #2c3e5c;
+    --fd-accent-2: #1c2c45;
+    --fd-accent-soft: #b8c5d5;
+    --fd-accent-bg: rgba(44, 62, 92, 0.10);
+    --fd-warm: #b69770;
+    --fd-warm-2: #927750;
+    --fd-warm-soft: #e8d8b8;
+    --fd-rust: #b5524a;
+    --fd-rust-soft: rgba(181, 82, 74, 0.12);
+    --fd-dusk: #8090a8;
+    --fd-leaf: #2c3e5c;
+    --fd-overdue: #b5524a;
+}
+
+/* === 碳金夜色 — 深色奢华 · 炭灰 + 暖铜 === */
+.obsidian-mood-board[data-theme="carbon"] {
+    --fd-bg: #1a1815;
+    --fd-bg-alt: #221f1b;
+    --fd-card: #252220;
+    --fd-card-soft: #2d2a26;
+    --fd-card-hover: #35322f;
+    --fd-border: #3e3a35;
+    --fd-border-soft: #2c2825;
+    --fd-border-strong: #5a544c;
+    --fd-text: #e5ddd0;
+    --fd-text-soft: #a89e8d;
+    --fd-text-muted: #6b6359;
+    --fd-accent: #b58965;
+    --fd-accent-2: #946d4e;
+    --fd-accent-soft: #4a3826;
+    --fd-accent-bg: rgba(181, 137, 101, 0.14);
+    --fd-warm: #c0a88a;
+    --fd-warm-2: #9a8366;
+    --fd-warm-soft: #3c3328;
+    --fd-rust: #c8786a;
+    --fd-rust-soft: rgba(200, 120, 106, 0.14);
+    --fd-dusk: #a89484;
+    --fd-leaf: #b58965;
+    --fd-overdue: #c8786a;
+}
+
+.obsidian-mood-board[data-theme="carbon"] {
     background-image:
-        radial-gradient(ellipse 50% 35% at 12% 5%, rgba(138, 131, 176, 0.10) 0%, transparent 55%),
-        radial-gradient(ellipse 45% 35% at 88% 95%, rgba(122, 152, 168, 0.07) 0%, transparent 55%);
+        radial-gradient(ellipse 55% 40% at 8% 0%, rgba(181, 137, 101, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 45% 35% at 92% 100%, rgba(192, 168, 138, 0.05) 0%, transparent 55%);
 }
 
 /* ===== 习惯：增删 ===== */

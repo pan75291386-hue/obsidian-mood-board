@@ -24,7 +24,7 @@ const DEFAULT_SETTINGS = {
         recent: true
     },
     collapsed: {},
-    theme: "moss",
+    theme: "dawn",
     recentDocCount: 8,
     diaryFolder: "日记",
     todoFolder: "待办",
@@ -62,12 +62,16 @@ const ACCENT_COLORS = {
 };
 
 // 主题预设
+// 八个精选主题，各有鲜明性格
 const THEMES = {
-    moss:   { label: "抹茶森系", desc: "奶米白 + 抹茶绿" },
-    earth:  { label: "大地暖意", desc: "奶咖 + 暖橘陶土" },
-    prism:  { label: "春日少女", desc: "奶白 + 樱花玫粉" },
-    nordic: { label: "北欧简约", desc: "雪白 + 湖水蓝" },
-    aurora: { label: "极光夜空", desc: "深紫 + 银河蓝" }
+    dawn:    { label: "森林晨雾",   desc: "深苔绿 ↔ 焦橘陶土 · 暖森林撞色" },
+    sabi:    { label: "京都茶室",   desc: "抹茶 + 漆黑 + 朱漆红 · 侘寂雅致" },
+    dusk:    { label: "暮色微醺",   desc: "烟紫 + 蜜桃橙 + 薄荷 · 柔暖暮色" },
+    coastal: { label: "海雾松烟",   desc: "深海松 + 哑光陈金 · 博物馆质感" },
+    harvest: { label: "稻田秋分",   desc: "焦糖棕 + 深松绿 + 芥末 · 大地节奏" },
+    ink:     { label: "宣纸墨色",   desc: "米黄宣纸 + 浓墨 + 朱印 · 极简东方" },
+    linen:   { label: "亚麻深蓝",   desc: "亚麻米 + 深靛蓝 + 黄铜 · 北欧冷雅" },
+    carbon:  { label: "碳金夜色",   desc: "炭灰 + 暖铜 + 象牙 · 深色奢华" }
 };
 
 const MOOD_OPTIONS = [
@@ -558,21 +562,37 @@ class DiaryViewModal extends Modal {
         this.diary = diary;
         this.onDelete = options.onDelete;
         this.onOpenInVault = options.onOpenInVault;
+        this.onSave = options.onSave;     // (newContent) => Promise
+        this.mode = "view";               // "view" | "edit"
     }
     onOpen() {
         this.contentEl.addClass("fd-modal");
         this.contentEl.addClass("diary-view");
+        this.renderBody();
+    }
+    renderBody() {
+        this.contentEl.empty();
 
         const date = moment(this.diary.date);
         const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
         this.contentEl.createDiv({
-            text: `${date.format("YYYY 年 MM 月 DD 日")} 周${weekdays[date.day()]}`,
+            text: `${date.format("YYYY 年 MM 月 DD 日")} 周${weekdays[date.day()]}` +
+                  (this.mode === "edit" ? " · 编辑" : ""),
             cls: "modal-title"
         });
 
+        const content = (this.diary.content || "").trim();
+
+        if (this.mode === "view") {
+            this.renderViewMode(content, date);
+        } else {
+            this.renderEditMode(content, date);
+        }
+    }
+
+    renderViewMode(content, date) {
         const display = this.contentEl.createDiv({ cls: "diary-view-content" });
 
-        const content = (this.diary.content || "").trim();
         // 按 [HH:mm] 时间戳分段
         const parts = content.split(/\n\n(?=\[\d{2}:\d{2}\])/);
         let hasAny = false;
@@ -605,6 +625,13 @@ class DiaryViewModal extends Modal {
         const btnRow = this.contentEl.createDiv({ cls: "modal-btns" });
         btnRow.createEl("button", { text: "关闭", cls: "modal-btn cancel" })
             .addEventListener("click", () => this.close());
+        if (this.onSave) {
+            btnRow.createEl("button", { text: "编辑", cls: "modal-btn" })
+                .addEventListener("click", () => {
+                    this.mode = "edit";
+                    this.renderBody();
+                });
+        }
         if (this.onOpenInVault) {
             btnRow.createEl("button", { text: "在 Obsidian 中打开", cls: "modal-btn primary" })
                 .addEventListener("click", () => {
@@ -616,6 +643,128 @@ class DiaryViewModal extends Modal {
             btnRow.createEl("button", { text: "删除", cls: "modal-btn danger" })
                 .addEventListener("click", () => {
                     new ConfirmDeleteModal(this.app, `确定删除 ${date.format("YYYY-MM-DD")} 的日记？`, () => {
+                        this.onDelete();
+                        this.close();
+                    }).open();
+                });
+        }
+    }
+
+    renderEditMode(content, date) {
+        this.contentEl.createDiv({
+            text: "可以直接编辑全文（保留 [HH:mm] 时间戳能继续按时间段展示）",
+            cls: "diary-edit-hint"
+        });
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "diary-edit-textarea";
+        textarea.value = content;
+        textarea.rows = 14;
+        this.contentEl.appendChild(textarea);
+        setTimeout(() => {
+            textarea.focus();
+            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+        }, 30);
+
+        const stats = this.contentEl.createDiv({ cls: "diary-view-stats" });
+        const charStat = stats.createEl("span", { text: `共 ${content.length} 字`, cls: "stat" });
+        textarea.addEventListener("input", () => {
+            charStat.textContent = `共 ${textarea.value.length} 字`;
+        });
+
+        const btnRow = this.contentEl.createDiv({ cls: "modal-btns" });
+        btnRow.createEl("button", { text: "取消", cls: "modal-btn cancel" })
+            .addEventListener("click", () => {
+                this.mode = "view";
+                this.renderBody();
+            });
+        btnRow.createEl("button", { text: "保存修改", cls: "modal-btn primary" })
+            .addEventListener("click", async () => {
+                const newContent = textarea.value.trim();
+                await this.onSave(newContent);
+                // 用更新后的数据回到查看模式
+                this.diary.content = newContent;
+                this.diary.updated = moment().toISOString();
+                this.mode = "view";
+                this.renderBody();
+            });
+    }
+}
+
+// ===== 心情详情回看弹窗（只读，点编辑才进入修改）=====
+class MoodViewModal extends Modal {
+    constructor(app, mood, options = {}) {
+        super(app);
+        this.mood = mood;
+        this.onEdit = options.onEdit;
+        this.onDelete = options.onDelete;
+    }
+    onOpen() {
+        this.contentEl.addClass("fd-modal");
+        this.contentEl.addClass("mood-view");
+
+        const m = this.mood;
+        const emojis = (m.emojis && m.emojis.length > 0) ? m.emojis : (m.emoji ? [m.emoji] : []);
+        const date = moment(m.date);
+
+        this.contentEl.createDiv({
+            text: date.format("YYYY 年 MM 月 DD 日 HH:mm"),
+            cls: "modal-title"
+        });
+
+        // 大 emoji 展示
+        const emojiRow = this.contentEl.createDiv({ cls: "mood-view-emojis" });
+        emojis.forEach(e => emojiRow.createSpan({ text: e }));
+
+        // emoji 中文标签
+        const labels = emojis
+            .map(e => (MOOD_OPTIONS.find(o => o.emoji === e) || {}).label)
+            .filter(Boolean);
+        if (labels.length > 0) {
+            this.contentEl.createDiv({ text: labels.join(" · "), cls: "mood-view-labels" });
+        }
+
+        // 备注
+        if (m.note && m.note.trim()) {
+            this.contentEl.createDiv({ text: "感受", cls: "field-label" });
+            this.contentEl.createDiv({ text: m.note, cls: "mood-view-note-text" });
+        }
+
+        // 涂鸦完整呈现
+        if (m.sketchPath) {
+            this.contentEl.createDiv({ text: "涂鸦", cls: "field-label" });
+            const img = this.contentEl.createEl("img", {
+                cls: "mood-view-sketch",
+                attr: { title: "点击在 Obsidian 中打开原图" }
+            });
+            try {
+                img.src = this.app.vault.adapter.getResourcePath(m.sketchPath);
+            } catch (_) {
+                img.style.display = "none";
+            }
+            img.addEventListener("click", () => {
+                const file = this.app.vault.getFileByPath(m.sketchPath);
+                if (file) {
+                    this.app.workspace.getLeaf(false).openFile(file);
+                    this.close();
+                }
+            });
+        }
+
+        const btnRow = this.contentEl.createDiv({ cls: "modal-btns" });
+        btnRow.createEl("button", { text: "关闭", cls: "modal-btn cancel" })
+            .addEventListener("click", () => this.close());
+        if (this.onEdit) {
+            btnRow.createEl("button", { text: "编辑", cls: "modal-btn primary" })
+                .addEventListener("click", () => {
+                    this.onEdit();
+                    this.close();
+                });
+        }
+        if (this.onDelete) {
+            btnRow.createEl("button", { text: "删除", cls: "modal-btn danger" })
+                .addEventListener("click", () => {
+                    new ConfirmDeleteModal(this.app, "确定删除这条心情？", () => {
                         this.onDelete();
                         this.close();
                     }).open();
@@ -1054,11 +1203,70 @@ class MoodBoardView extends ItemView {
         this.render();
     }
 
+    // ========== 局部刷新：只重画指定卡片 + 概览条，避免整页闪烁 ==========
+    // 关键点：1) 用 replaceChild 做原子替换，浏览器只 paint 一次
+    //         2) render 不带 .first-load 类，所以新卡片不会再走入场动画
+    refreshCard(cardClassName, renderMethodName) {
+        const oldCard = this.contentEl.querySelector(`.dashboard-card.${cardClassName}`);
+        if (!oldCard || typeof this[renderMethodName] !== "function") {
+            this.render();
+            return;
+        }
+        // 保留筛选按钮的激活状态（用文本匹配最稳）
+        const activeFilterText = oldCard.querySelector(".filter-btn.active")?.textContent;
+
+        // 先在离屏 div 里渲染好新卡片
+        const temp = document.createElement("div");
+        this[renderMethodName](temp);
+        const newCard = temp.firstElementChild;
+        if (!newCard) return;
+
+        // 原子替换：父节点只会 commit 一次，不会出现"旧卡消失→新卡插入"的中间帧
+        oldCard.parentNode.replaceChild(newCard, oldCard);
+
+        // 恢复筛选激活态
+        if (activeFilterText && activeFilterText !== "全部") {
+            const newBtn = Array.from(newCard.querySelectorAll(".filter-btn"))
+                .find(b => b.textContent === activeFilterText);
+            if (newBtn) newBtn.click();
+        }
+
+        // 概览条里的统计数字也要同步更新
+        this.refreshOverviewBar();
+    }
+
+    refreshOverviewBar() {
+        const oldBar = this.contentEl.querySelector(".overview-bar");
+        if (!oldBar) return;
+        const temp = document.createElement("div");
+        this.renderOverviewBar(temp);
+        const newBar = temp.firstElementChild;
+        if (newBar) {
+            oldBar.parentNode.replaceChild(newBar, oldBar);
+        }
+    }
+
+    // 各类操作的精确刷新入口
+    refreshTodo()     { this.refreshCard("todo-card",     "renderTodoSection"); }
+    refreshProjects() { this.refreshCard("projects-card", "renderProjectsSection"); }
+    refreshBooks()    { this.refreshCard("books-card",    "renderBooksSection"); }
+    refreshMood()     { this.refreshCard("mood-card",     "renderMoodSection"); }
+    refreshDiary()    { this.refreshCard("diary-card",    "renderDiarySection"); }
+    refreshHabits()   { this.refreshCard("habits-card",   "renderHabitsSection"); }
+    refreshRecent()   { this.refreshCard("recent-card",   "renderRecentSection"); }
+
     render() {
         this.contentEl.empty();
         this.contentEl.classList.add("obsidian-mood-board");
         // 应用主题
         this.contentEl.setAttribute("data-theme", this.plugin.settings.theme || "moss");
+
+        // 整页 render 时打入场动画；refreshCard 时不走这里，所以不会闪
+        this.contentEl.classList.add("first-load");
+        clearTimeout(this._firstLoadTimer);
+        this._firstLoadTimer = setTimeout(() => {
+            this.contentEl.classList.remove("first-load");
+        }, 700);
 
         // 顶部问候
         this.renderGreeting();
@@ -1071,13 +1279,13 @@ class MoodBoardView extends ItemView {
         const leftCol = main.createDiv({ cls: "dashboard-col left" });
         const rightCol = main.createDiv({ cls: "dashboard-col right" });
 
-        // 左侧（窄列，30%）：最近编辑 + 今日待办 + 习惯小径 + 心情笔记
+        // 左侧（窄列，30%）：最近编辑 + 习惯小径 + 心情笔记
         if (this.plugin.settings.modules.recent !== false) this.renderRecentSection(leftCol);
-        if (this.plugin.settings.modules.todo) this.renderTodoSection(leftCol);
         if (this.plugin.settings.modules.habits) this.renderHabitsSection(leftCol);
         if (this.plugin.settings.modules.mood) this.renderMoodSection(leftCol);
 
-        // 右侧（宽列，70%）：论文与项目 + 书页时光 + 今日小记
+        // 右侧（宽列，70%）：今日待办 + 论文与项目 + 书页时光 + 今日小记
+        if (this.plugin.settings.modules.todo) this.renderTodoSection(rightCol);
         if (this.plugin.settings.modules.projects) this.renderProjectsSection(rightCol);
         if (this.plugin.settings.modules.books) this.renderBooksSection(rightCol);
         if (this.plugin.settings.modules.diary) this.renderDiarySection(rightCol);
@@ -1216,8 +1424,9 @@ class MoodBoardView extends ItemView {
     }
 
     // ===== 概览条 =====
-    renderOverviewBar() {
-        const bar = this.contentEl.createDiv({ cls: "overview-bar" });
+    renderOverviewBar(container) {
+        const target = container || this.contentEl;
+        const bar = target.createDiv({ cls: "overview-bar" });
 
         const todos = this.plugin.todos || [];
         const todayTotal = todos.filter(t => !t.completed).length;
@@ -1298,7 +1507,7 @@ class MoodBoardView extends ItemView {
             }
             await this.plugin.addProject({ title: t, type: typeSelect.value });
             titleInput.value = "";
-            this.refresh();
+            this.refreshProjects();
         };
         addBtn.addEventListener("click", submitProject);
         titleInput.addEventListener("keydown", (e) => {
@@ -1383,7 +1592,7 @@ class MoodBoardView extends ItemView {
             titleEl.addEventListener("click", () => {
                 new ProjectEditModal(this.app, project, async (data) => {
                     await this.plugin.updateProject(project.id, data);
-                    this.refresh();
+                    this.refreshProjects();
                 }).open();
             });
 
@@ -1418,7 +1627,7 @@ class MoodBoardView extends ItemView {
             editBtn.addEventListener("click", () => {
                 new ProjectEditModal(this.app, project, async (data) => {
                     await this.plugin.updateProject(project.id, data);
-                    this.refresh();
+                    this.refreshProjects();
                 }).open();
             });
             const delBtn = actions.createEl("button", { cls: "icon-btn small", attr: { title: "删除", type: "button" } });
@@ -1426,7 +1635,7 @@ class MoodBoardView extends ItemView {
             delBtn.addEventListener("click", () => {
                 new ConfirmDeleteModal(this.app, `确定删除「${project.title}」？`, async () => {
                     await this.plugin.deleteProject(project.id);
-                    this.refresh();
+                    this.refreshProjects();
                 }).open();
             });
 
@@ -1492,7 +1701,7 @@ class MoodBoardView extends ItemView {
             });
             input.value = "";
             dueInput.value = "";
-            this.refresh();
+            this.refreshTodo();
         };
 
         input.addEventListener("keydown", (e) => {
@@ -1564,7 +1773,7 @@ class MoodBoardView extends ItemView {
             checkbox.addEventListener("click", async (e) => {
                 e.stopPropagation();
                 await this.plugin.toggleTodo(todo.id);
-                this.refresh();
+                this.refreshTodo();
             });
 
             // 主体
@@ -1573,7 +1782,7 @@ class MoodBoardView extends ItemView {
             textEl.addEventListener("click", () => {
                 new TodoEditModal(this.app, todo, async (data) => {
                     await this.plugin.updateTodo(todo.id, data);
-                    this.refresh();
+                    this.refreshTodo();
                 }).open();
             });
 
@@ -1608,7 +1817,7 @@ class MoodBoardView extends ItemView {
                 e.stopPropagation();
                 new TodoEditModal(this.app, todo, async (data) => {
                     await this.plugin.updateTodo(todo.id, data);
-                    this.refresh();
+                    this.refreshTodo();
                 }).open();
             });
             const delBtn = actions.createEl("button", { cls: "icon-btn small", attr: { title: "删除", type: "button" } });
@@ -1617,7 +1826,7 @@ class MoodBoardView extends ItemView {
                 e.stopPropagation();
                 new ConfirmDeleteModal(this.app, "确定删除这条待办？", async () => {
                     await this.plugin.deleteTodo(todo.id);
-                    this.refresh();
+                    this.refreshTodo();
                 }).open();
             });
         });
@@ -1663,7 +1872,7 @@ class MoodBoardView extends ItemView {
                     if (done) dot.style.background = this.getAccentColor();
                     dot.addEventListener("click", async () => {
                         await this.plugin.toggleHabit(habit.id, day.format("YYYY-MM-DD"));
-                        this.refresh();
+                        this.refreshHabits();
                     });
                 }
 
@@ -1677,7 +1886,7 @@ class MoodBoardView extends ItemView {
                 setIcon(checkBtn, todayDone ? "check-circle-2" : "circle");
                 checkBtn.addEventListener("click", async () => {
                     await this.plugin.toggleHabit(habit.id, moment().format("YYYY-MM-DD"));
-                    this.refresh();
+                    this.refreshHabits();
                 });
 
                 // 连续天数
@@ -1706,7 +1915,7 @@ class MoodBoardView extends ItemView {
                         if (idx >= 0) {
                             this.plugin.settings.habits.splice(idx, 1);
                             await this.plugin.saveSettings();
-                            this.refresh();
+                            this.refreshHabits();
                         }
                     }).open();
                 });
@@ -1739,7 +1948,7 @@ class MoodBoardView extends ItemView {
             });
             await this.plugin.saveSettings();
             input.value = "";
-            this.refresh();
+            this.refreshHabits();
         };
         addBtn.addEventListener("click", submitHabit);
         input.addEventListener("keydown", (e) => {
@@ -1793,7 +2002,7 @@ class MoodBoardView extends ItemView {
                         }
                     }
                     await this.plugin.addMood(data.emojis, data.note, sketchPath);
-                    this.refresh();
+                    this.refreshMood();
                 }
             }).open();
         });
@@ -1890,61 +2099,57 @@ class MoodBoardView extends ItemView {
                     const hasSketch = !!m.sketchPath;
 
                     const item = items.createDiv({
-                        cls: "mood-item" + (hasSketch ? " has-sketch" : ""),
-                        attr: { title: "点击编辑" }
+                        cls: "mood-item",
+                        attr: { title: hasSketch ? "点击查看心情和涂鸦" : "点击查看 / 编辑" }
                     });
 
-                    const topRow = hasSketch ? item.createDiv({ cls: "mood-item-row" }) : item;
                     emojis.forEach(e => {
-                        topRow.createEl("span", { text: e, cls: "mood-emoji" });
+                        item.createEl("span", { text: e, cls: "mood-emoji" });
                     });
-                    if (m.note) topRow.createEl("span", { text: m.note, cls: "mood-note" });
-                    else if (!hasSketch) topRow.createEl("span", { text: "添加备注", cls: "mood-note placeholder" });
+                    if (m.note) item.createEl("span", { text: m.note, cls: "mood-note" });
+                    else if (!hasSketch) item.createEl("span", { text: "添加备注", cls: "mood-note placeholder" });
 
+                    // 有涂鸦只显示一个角标提示，不展开缩略图；详情在弹窗里看
                     if (hasSketch) {
-                        const thumb = item.createEl("img", {
-                            cls: "mood-sketch-thumb",
-                            attr: { title: "点击放大查看", alt: "心情涂鸦" }
+                        const badge = item.createEl("span", {
+                            cls: "mood-sketch-badge",
+                            attr: { title: "这条心情包含涂鸦，点击查看" }
                         });
-                        try {
-                            thumb.src = this.app.vault.adapter.getResourcePath(m.sketchPath);
-                        } catch (_) {
-                            thumb.style.display = "none";
-                        }
-                        thumb.addEventListener("click", (ev) => {
-                            ev.stopPropagation();
-                            new SketchLightboxModal(this.app, m, {
-                                onOpenFile: () => {
-                                    const file = this.app.vault.getFileByPath(m.sketchPath);
-                                    if (file) this.app.workspace.getLeaf(false).openFile(file);
-                                }
-                            }).open();
-                        });
+                        setIcon(badge, "pencil");
                     }
 
                     item.addEventListener("click", () => {
-                        new MoodNoteModal(this.app, {
-                            initialEmojis: emojis,
-                            initialNote: m.note || "",
-                            isEdit: true,
-                            existingSketchPath: m.sketchPath || null,
-                            onSave: async (data) => {
-                                let sketchPath = m.sketchPath || null;
-                                if (data.sketchCleared) {
-                                    sketchPath = null;
-                                } else if (data.sketchDataUrl) {
-                                    try {
-                                        sketchPath = await this.plugin.saveSketchDataUrl(data.sketchDataUrl);
-                                    } catch (err) {
-                                        console.warn("保存涂鸦失败", err);
+                        // 点击只读查看；要修改必须显式点"编辑"
+                        new MoodViewModal(this.app, m, {
+                            onEdit: () => {
+                                new MoodNoteModal(this.app, {
+                                    initialEmojis: emojis,
+                                    initialNote: m.note || "",
+                                    isEdit: true,
+                                    existingSketchPath: m.sketchPath || null,
+                                    onSave: async (data) => {
+                                        let sketchPath = m.sketchPath || null;
+                                        if (data.sketchCleared) {
+                                            sketchPath = null;
+                                        } else if (data.sketchDataUrl) {
+                                            try {
+                                                sketchPath = await this.plugin.saveSketchDataUrl(data.sketchDataUrl);
+                                            } catch (err) {
+                                                console.warn("保存涂鸦失败", err);
+                                            }
+                                        }
+                                        await this.plugin.updateMood(m.id, {
+                                            emojis: data.emojis,
+                                            note: data.note,
+                                            sketchPath
+                                        });
+                                        this.refreshMood();
                                     }
-                                }
-                                await this.plugin.updateMood(m.id, {
-                                    emojis: data.emojis,
-                                    note: data.note,
-                                    sketchPath
-                                });
-                                this.refresh();
+                                }).open();
+                            },
+                            onDelete: async () => {
+                                await this.plugin.deleteMood(m.id);
+                                this.refreshMood();
                             }
                         }).open();
                     });
@@ -1954,7 +2159,7 @@ class MoodBoardView extends ItemView {
                     delBtn.addEventListener("click", async (e) => {
                         e.stopPropagation();
                         await this.plugin.deleteMood(m.id);
-                        this.refresh();
+                        this.refreshMood();
                     });
                 });
             }
@@ -2150,7 +2355,7 @@ class MoodBoardView extends ItemView {
         prevBtn.addEventListener("click", () => {
             this.currentDiaryDate = moment(this.currentDiaryDate || moment())
                 .subtract(1, "day").format("YYYY-MM-DD");
-            this.refresh();
+            this.refreshDiary();
         });
 
         const targetDate = this.currentDiaryDate || moment().format("YYYY-MM-DD");
@@ -2165,13 +2370,13 @@ class MoodBoardView extends ItemView {
         nextBtn.addEventListener("click", () => {
             this.currentDiaryDate = moment(this.currentDiaryDate || moment())
                 .add(1, "day").format("YYYY-MM-DD");
-            this.refresh();
+            this.refreshDiary();
         });
 
         const todayBtn = navRow.createEl("button", { text: "今天", cls: "today-btn", attr: { type: "button" } });
         todayBtn.addEventListener("click", () => {
             this.currentDiaryDate = moment().format("YYYY-MM-DD");
-            this.refresh();
+            this.refreshDiary();
         });
 
         const diaries = this.plugin.diaries || [];
@@ -2231,7 +2436,7 @@ class MoodBoardView extends ItemView {
             updateStats();
             saveStatus.textContent = "已归档 ✓";
             saveStatus.classList.add("saved");
-            setTimeout(() => this.refresh(), 400);
+            setTimeout(() => this.refreshDiary(), 400);
         });
 
         // 历史日记导航
@@ -2271,9 +2476,14 @@ class MoodBoardView extends ItemView {
                                 if (file) this.app.workspace.getLeaf(false).openFile(file);
                             }
                         },
+                        onSave: async (newContent) => {
+                            await this.plugin.updateDiary(d.id, newContent);
+                            this.refreshDiary();
+                            new Notice("日记已更新 🌿");
+                        },
                         onDelete: async () => {
                             await this.plugin.deleteDiary(d.id);
-                            this.refresh();
+                            this.refreshDiary();
                         }
                     }).open();
                 });
@@ -2335,7 +2545,7 @@ class MoodBoardView extends ItemView {
             await this.plugin.addBook(t, authorInput.value.trim());
             titleInput.value = "";
             authorInput.value = "";
-            this.refresh();
+            this.refreshBooks();
         };
         addBtn.addEventListener("click", submitBook);
         [titleInput, authorInput].forEach(inp =>
@@ -2389,7 +2599,7 @@ class MoodBoardView extends ItemView {
             titleEl.addEventListener("click", () => {
                 new BookEditModal(this.app, book, async (data) => {
                     await this.plugin.updateBook(book.id, data);
-                    this.refresh();
+                    this.refreshBooks();
                 }).open();
             });
             if (book.author) info.createEl("span", { text: book.author, cls: "book-author" });
@@ -2407,7 +2617,7 @@ class MoodBoardView extends ItemView {
             });
             statusSelect.addEventListener("change", async () => {
                 await this.plugin.updateBookStatus(book.id, statusSelect.value);
-                this.refresh();
+                this.refreshBooks();
             });
 
             // 操作
@@ -2417,7 +2627,7 @@ class MoodBoardView extends ItemView {
             editBtn.addEventListener("click", () => {
                 new BookEditModal(this.app, book, async (data) => {
                     await this.plugin.updateBook(book.id, data);
-                    this.refresh();
+                    this.refreshBooks();
                 }).open();
             });
             const delBtn = actions.createEl("button", { cls: "icon-btn small", attr: { title: "删除", type: "button" } });
@@ -2425,7 +2635,7 @@ class MoodBoardView extends ItemView {
             delBtn.addEventListener("click", () => {
                 new ConfirmDeleteModal(this.app, `确定删除《${book.title}》？`, async () => {
                     await this.plugin.deleteBook(book.id);
-                    this.refresh();
+                    this.refreshBooks();
                 }).open();
             });
 
@@ -2449,7 +2659,7 @@ class MoodBoardView extends ItemView {
                 star.addEventListener("click", async () => {
                     const newRating = (book.rating === i) ? 0 : i;
                     await this.plugin.updateBook(book.id, { rating: newRating });
-                    this.refresh();
+                    this.refreshBooks();
                 });
             }
             if (book.note) {
@@ -2519,6 +2729,27 @@ module.exports = class MoodBoardPlugin extends Plugin {
         const legacyMap = { rose: "dusk", green: "moss", blue: "sage", amber: "cream", violet: "dusk" };
         if (legacyMap[this.settings.accentColor]) {
             this.settings.accentColor = legacyMap[this.settings.accentColor];
+        }
+
+        // 主题迁移：从老的 16 主题映射到现在的 8 个
+        const themeMigrate = {
+            moss:      "dawn",
+            mist:      "dawn",
+            earth:     "harvest",
+            sandstone: "harvest",
+            prism:     "dusk",
+            slate:     "dusk",
+            nordic:    "linen",
+            pearl:     "ink",
+            aurora:    "carbon"
+        };
+        if (themeMigrate[this.settings.theme]) {
+            this.settings.theme = themeMigrate[this.settings.theme];
+        }
+        // 兜底：如果不是 8 个之一，回到默认
+        const validThemes = ["dawn", "sabi", "dusk", "coastal", "harvest", "ink", "linen", "carbon"];
+        if (!validThemes.includes(this.settings.theme)) {
+            this.settings.theme = "dawn";
         }
 
         this.todos = data.todos || [];
@@ -3228,6 +3459,16 @@ module.exports = class MoodBoardPlugin extends Plugin {
         if (diary) await this.deleteVaultFile(diary.exportPath);
         this.diaries = this.diaries.filter(d => d.id !== id);
         await this.saveSettings();
+    }
+
+    // 直接覆盖式更新日记全文（用于"回看 → 编辑"流程）
+    async updateDiary(id, newContent) {
+        const diary = this.diaries.find(d => d.id === id);
+        if (!diary) return;
+        diary.content = (newContent || "").trim();
+        diary.updated = moment().toISOString();
+        await this.saveSettings();
+        await this.exportDiaryToVault(diary.date, diary.content);
     }
 
     // ===== Habits =====
